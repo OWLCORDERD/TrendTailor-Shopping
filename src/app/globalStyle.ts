@@ -231,7 +231,7 @@ footer {
         background: transparent;
         padding: 5px 10px;
         color: #fff;
-        font-size: 14px;
+        font-size: $font-size-base;
         font-weight: 500;
         font-family: ${fontJamsil};
       }
@@ -280,29 +280,5 @@ section {
   display: inline-block;
   width: 100%;
   height: max-content;
-}
-
-:root {
-  --colorMain: #0a1440;
-  --bg-elev: #111c55;
-  --bg-card: #17245e;
-  --border: rgba(255, 255, 255, 0.1);
-  --text: #f4f4f0;
-  --text-muted: #8892c4;
-  --text-dim: #5a6ba8;
-  --r-rg: 20px;
-  --r-l: 24px;
-  --r-lx: 28px;
-  --accent: #3b5bff;
-  --accent-hover: #5a76ff;
-  --accent-soft: rgba(59, 91, 255, 0.15);
-  --hot: #ff4d6d;
-  --warm: #ffb84d;
-  --cool: #4dd4ff;
-  --grid-line: rgba(255, 255, 255, 0.06);
-  --subColor1: #e5e7eb;
-  --subColor2: #f5f0eb;
-  --txtColor: #1f1f1f;
-  --subTxtColor: #838383;
 }
 `;

@@ -48,7 +48,7 @@
           border: 1px solid rgba($color-cool, 0.45);
           border-radius: 999px;
           color: $color-text;
-          font-size: 13px;
+          font-size: $font-size-sm;
           font-family: $Jamsil-font;
           background: transparent;
 
@@ -93,7 +93,7 @@
         border: none;
         background-color: transparent;
         color: #fff;
-        font-size: 40px;
+        font-size: $font-size-5xl;
       }
     }
 
@@ -116,7 +116,7 @@
         }
 
         .title {
-          font-size: 24px;
+          font-size: $font-size-xl;
           font-weight: bold;
         }
 
@@ -146,7 +146,7 @@
           width: 80%;
           margin: 0 auto;
           word-break: keep-all;
-          font-size: 16px;
+          font-size: $font-size-md;
           color: #2d2d2d;
           text-align: center;
         }
@@ -156,7 +156,7 @@
           margin: 20px auto 0;
           background-color: transparent;
           border: none;
-          font-size: 12px;
+          font-size: $font-size-sm;
           text-underline-offset: 4px;
           font-weight: bold;
           text-decoration: underline;
@@ -224,7 +224,7 @@
 
     &__greeting {
       margin: 0;
-      font-size: 22px;
+      font-size: $font-size-xl;
       font-weight: 500;
       letter-spacing: -0.02em;
       color: $color-text;
@@ -237,7 +237,7 @@
 
     &__sub {
       margin: 0;
-      font-size: 13px;
+      font-size: $font-size-sm;
       line-height: 1.5;
       color: $color-text-muted;
       word-break: keep-all;
@@ -252,7 +252,7 @@
 
     &__section-title {
       margin: 0;
-      font-size: 15px;
+      font-size: $font-size-md;
       font-weight: 700;
       color: $color-white;
     }
@@ -261,7 +261,7 @@
       border: none;
       background: transparent;
       color: $color-cool;
-      font-size: 12px;
+      font-size: $font-size-sm;
       font-family: $Jamsil-font;
       cursor: pointer;
       padding: 4px 0;
@@ -339,7 +339,7 @@
       align-items: center;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: $font-size-xs;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -361,7 +361,7 @@
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
-      font-size: 14px;
+      font-size: $font-size-base;
       font-weight: 700;
       color: $color-white;
     }
@@ -371,7 +371,7 @@
       overflow: hidden;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
-      font-size: 12px;
+      font-size: $font-size-sm;
       line-height: 1.45;
       color: $color-text-muted;
       word-break: keep-all;
@@ -379,7 +379,7 @@
 
     &__card-date {
       margin-top: auto;
-      font-size: 11px;
+      font-size: $font-size-sm;
       color: $color-text-dim;
     }
 
@@ -427,7 +427,7 @@
 
       .recent-chats {
         &__greeting {
-          font-size: 18px;
+          font-size: $font-size-lg;
         }
 
         &__grid {
@@ -496,7 +496,7 @@
           width: 100%;
           word-break: keep-all;
           font-weight: bold;
-          font-size: 16px;
+          font-size: $font-size-md;
           color: #970303;
         }
       }
@@ -571,7 +571,7 @@
             width: 100%;
             word-break: keep-all;
             font-weight: bold;
-            font-size: 14px;
+            font-size: $font-size-base;
             color: #970303;
           }
         }
@@ -639,7 +639,7 @@
             width: 100%;
             word-break: keep-all;
             font-weight: bold;
-            font-size: 14px;
+            font-size: $font-size-base;
             color: #970303;
           }
         }

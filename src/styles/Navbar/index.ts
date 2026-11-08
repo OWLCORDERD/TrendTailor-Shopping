@@ -1,5 +1,5 @@
-import { styled } from "styled-components";
-import { fontPacifico, fontRaleway } from "@/styles/fontFamilies";
+import { styled } from 'styled-components';
+import { fontPacifico, fontRaleway } from '@/styles/fontFamilies';
 
 const Navbar: any = {};
 
@@ -38,7 +38,7 @@ Navbar.Logo = styled.div`
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 14px;
+      font-size: $font-size-base;
       letter-spacing: -0.05em;
 
       & > img {
@@ -247,7 +247,7 @@ Navbar.ResponsiveLogo = styled.div`
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 14px;
+      font-size: $font-size-base;
       letter-spacing: -0.05em;
 
       & > img {

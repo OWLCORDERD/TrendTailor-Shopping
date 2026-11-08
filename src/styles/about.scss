@@ -1,434 +1,425 @@
-@use "tokens" as *;
+@use 'tokens' as *;
 
+.main {
+  position: relative;
+  width: 100%;
+  height: 100%;
 
-.main{
+  .MainBanner-container {
     position: relative;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
+    padding: 6.25rem;
+    background-color: #000;
 
-    .MainBanner-container{
-        position: relative;
-        top: 0;
-        left: 0;
+    .AboutWISH-container {
+      position: relative;
+      width: 100%;
+      height: 50rem;
+      display: flex;
+      justify-content: space-between;
+
+      .AboutWISH-section {
         width: 100%;
         height: 100%;
-        padding: 6.25rem;
-        background-color: #000;
+        display: flex;
 
-        .AboutWISH-container{
-            position: relative;
+        .AboutWISH-titleBox {
+          flex: 5;
+          height: 100%;
+
+          .AboutWISH-index {
             width: 100%;
-            height: 50rem;
+            margin-bottom: 3rem;
+
+            span {
+              font-size: 1rem;
+              font-family: $Raleway-font;
+              line-height: 3rem;
+              font-weight: bold;
+              text-transform: uppercase;
+              color: #fff;
+            }
+          }
+
+          .AboutWISH-title {
+            width: 60%;
+            margin-bottom: 3rem;
+
+            h1 {
+              width: 100%;
+              font-size: 2rem;
+              font-family: $Raleway-font;
+              font-weight: 100;
+              word-break: keep-all;
+              color: #fff;
+            }
+          }
+
+          .AboutWISH-info {
+            width: 50%;
+            height: 10rem;
             display: flex;
+            align-items: center;
+
+            p {
+              font-size: 1rem;
+              color: #fff;
+              font-family: $Raleway-font;
+            }
+          }
+        }
+
+        .AboutWISH-solutions {
+          flex: 5;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10rem;
+          place-items: center;
+
+          .solutions-item {
+            width: 20rem;
+            height: 20rem;
+            text-align: center;
+            cursor: default;
+            display: flex;
+            flex-direction: column;
             justify-content: space-between;
 
-            .AboutWISH-section{
-                width: 100%;
-                height: 100%;
-                display: flex;
-            
-                .AboutWISH-titleBox{
-                    flex : 5;
-                    height: 100%;
+            .solution-icon {
+              width: 100%;
+              height: 6rem;
+              margin-bottom: 2rem;
 
-                    .AboutWISH-index{
-                        width: 100%;
-                        margin-bottom: 3rem;
-
-                        span{
-                            font-size: 1rem;
-                            font-family: $Raleway-font;
-                            line-height: 3rem;
-                            font-weight: bold;
-                            text-transform: uppercase;
-                            color: #fff;
-                        }
-                    }
-
-                    .AboutWISH-title{
-                        width: 60%;
-                        margin-bottom: 3rem;
-
-                        h1{
-                            width: 100%;
-                            font-size: 2rem;
-                            font-family: $Raleway-font;
-                            font-weight: 100;
-                            word-break: keep-all;
-                            color: #fff;
-                        }
-                    }
-
-                    .AboutWISH-info{
-                        width: 50%;
-                        height: 10rem;
-                        display: flex;
-                        align-items: center;
-
-                        p{
-                            font-size: 1rem;
-                            color: #fff;
-                            font-family: $Raleway-font;
-                        }
-                    }
-                }
-
-                .AboutWISH-solutions{
-                    flex : 5;
-                    display: grid;
-                    grid-template-columns: repeat(2, 1fr);
-                    gap : 10rem;
-                    place-items: center;
-
-                    .solutions-item{
-                        width: 20rem;
-                        height: 20rem;
-                        text-align: center;
-                        cursor: default;
-                        display: flex;
-                        flex-direction: column;
-                        justify-content: space-between;
-
-                        .solution-icon{
-                            width: 100%;
-                            height: 6rem;
-                            margin-bottom: 2rem;
-
-                            svg {
-                                font-size: 35px;
-                            }
-                        }
-
-                        .solution-content{
-                            display: flex;
-                            flex-direction: column;
-                            justify-content: space-between;
-                            align-items: center;
-                            width: 100%;
-                            height: 12rem;
-
-                            .solution-title{
-                                width: 80%;
-                                height: 3rem;
-
-                                h2{
-                                    font-size: 1rem;
-                                    font-family: $Raleway-font;
-                                    text-transform: uppercase;
-                                    text-align: center;
-                                    color: #fff;
-                                }
-                            }
-
-                            .solution-info{
-                                width: 80%;
-                                height: 6rem;
-
-                                p{
-                                    width: 100%;
-                                    font-size: 12px;
-                                    font-family: $Jamsil-font;
-                                    word-break: keep-all;
-                                    color: #fff;
-                                }
-                            }
-
-                        }
-                    }
-                }
+              svg {
+                font-size: 35px;
+              }
             }
+
+            .solution-content {
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              align-items: center;
+              width: 100%;
+              height: 12rem;
+
+              .solution-title {
+                width: 80%;
+                height: 3rem;
+
+                h2 {
+                  font-size: 1rem;
+                  font-family: $Raleway-font;
+                  text-transform: uppercase;
+                  text-align: center;
+                  color: #fff;
+                }
+              }
+
+              .solution-info {
+                width: 80%;
+                height: 6rem;
+
+                p {
+                  width: 100%;
+                  font-size: 12px;
+                  font-family: $Jamsil-font;
+                  word-break: keep-all;
+                  color: #fff;
+                }
+              }
+            }
+          }
         }
-
-        .AboutSeason-container{
-            position: relative;
-            width: 100%;
-            height: 40rem;
-            margin-top: 6.25rem;
-            background-color: #000;
-
-            .Season-content{
-                position: relative;
-                width: 100%;
-                height: 10rem;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-bottom: 5rem;
-
-                .Season-title{
-                    width: 100%;
-
-                    h2{
-                        font-size: 2.2rem;
-                        font-family: $Raleway-font;
-                        line-height: 10rem;
-                        color: #fff;
-                    }
-                }
-
-                .Season-info{
-                        width: 50%;
-
-                    p{
-                        width: 100%;
-                        word-break: keep-all;
-                        font-family: $Raleway-font;
-                        font-size: 1rem;
-                        color: #fff;
-                    }
-                }
-            }
-
-            .Season-typeBox{
-                position: relative;
-                width: 100%;
-                height: max-content;
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 100px;
-                place-items: center;
-
-                .Season-item{
-                    width: 100%;
-                    height: 100%;
-                    text-align: center;
-
-                    .Season-icon{
-                        width: 100%;
-                        text-align: center;
-                        line-height: 10rem;
-                    }
-
-                    .Season-state{
-                        width: 100%;
-                        color: #fff;
-                        text-transform: uppercase;
-
-                        .Season-name{
-
-                            h3{
-                                font-family: $Raleway-font;
-                                font-size: 1rem;
-                                line-height: 5rem;
-                                color: #fff;
-                            }
-                        }
-
-                        .Season-date{
-
-                            p{
-                            font-family: $Raleway-font;
-                            font-size: 14px;
-                            line-height: 5rem;
-                            color: #fff;
-                            }
-                        }
-                    }
-                }
-            }
-        }
+      }
     }
+
+    .AboutSeason-container {
+      position: relative;
+      width: 100%;
+      height: 40rem;
+      margin-top: 6.25rem;
+      background-color: #000;
+
+      .Season-content {
+        position: relative;
+        width: 100%;
+        height: 10rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 5rem;
+
+        .Season-title {
+          width: 100%;
+
+          h2 {
+            font-size: 2.2rem;
+            font-family: $Raleway-font;
+            line-height: 10rem;
+            color: #fff;
+          }
+        }
+
+        .Season-info {
+          width: 50%;
+
+          p {
+            width: 100%;
+            word-break: keep-all;
+            font-family: $Raleway-font;
+            font-size: 1rem;
+            color: #fff;
+          }
+        }
+      }
+
+      .Season-typeBox {
+        position: relative;
+        width: 100%;
+        height: max-content;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 100px;
+        place-items: center;
+
+        .Season-item {
+          width: 100%;
+          height: 100%;
+          text-align: center;
+
+          .Season-icon {
+            width: 100%;
+            text-align: center;
+            line-height: 10rem;
+          }
+
+          .Season-state {
+            width: 100%;
+            color: #fff;
+            text-transform: uppercase;
+
+            .Season-name {
+              h3 {
+                font-family: $Raleway-font;
+                font-size: 1rem;
+                line-height: 5rem;
+                color: #fff;
+              }
+            }
+
+            .Season-date {
+              p {
+                font-family: $Raleway-font;
+                font-size: $font-size-base;
+                line-height: 5rem;
+                color: #fff;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
-@media screen and (max-width : 768px){
-    .main{
-    
-        .MainBanner-container{
-            height: max-content;
-            padding: 2rem 0;
-    
-            .AboutWISH-container{
-                position: relative;
+@media screen and (max-width: 768px) {
+  .main {
+    .MainBanner-container {
+      height: max-content;
+      padding: 2rem 0;
+
+      .AboutWISH-container {
+        position: relative;
+        width: 100%;
+        height: max-content;
+        display: flex;
+        justify-content: space-between;
+        padding: 50px 0;
+
+        .AboutWISH-section {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding: 0;
+
+          .AboutWISH-titleBox {
+            margin-bottom: 2rem;
+            padding: 0 2rem;
+
+            .AboutWISH-index {
+              width: 100%;
+              margin-bottom: 2rem;
+
+              span {
+                font-size: $font-size-base;
+                font-family: $Raleway-font;
+                line-height: 3rem;
+              }
+            }
+
+            .AboutWISH-title {
+              width: 100%;
+              margin-bottom: 2rem;
+
+              h1 {
                 width: 100%;
-                height: max-content;
+                font-size: 1.2rem;
+                font-weight: 100;
+                word-break: keep-all;
+                color: #fff;
+              }
+            }
+
+            .AboutWISH-info {
+              width: 80%;
+              height: max-content;
+              display: flex;
+              align-items: center;
+
+              p {
+                font-size: 12px;
+                color: #fff;
+                font-family: $Raleway-font;
+                word-break: keep-all;
+              }
+            }
+          }
+
+          .AboutWISH-solutions {
+            padding: 0 1rem;
+            gap: 20px;
+
+            .solutions-item {
+              width: 100%;
+              height: 16rem;
+
+              .solution-icon {
+                width: 100%;
+                height: 6rem;
+                margin-bottom: 0;
+                font-size: 1.5rem;
+                line-height: 6rem;
+              }
+
+              .solution-content {
                 display: flex;
+                flex-direction: column;
                 justify-content: space-between;
-                padding : 50px 0;
-    
-                .AboutWISH-section{
-                    width: 100%;
-                    height: 100%;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: space-between;
-                    padding : 0;
-                
-                    .AboutWISH-titleBox{
-                        margin-bottom: 2rem;
-                        padding: 0 2rem;
-    
-                        .AboutWISH-index{
-                            width: 100%;
-                            margin-bottom: 2rem;
-    
-                            span{
-                                font-size: 14px;
-                                font-family: $Raleway-font;
-                                line-height: 3rem;
-                            }
-                        }
-    
-                        .AboutWISH-title{
-                            width: 100%;
-                            margin-bottom: 2rem;
-    
-                            h1{
-                                width: 100%;
-                                font-size: 1.2rem;
-                                font-weight: 100;
-                                word-break: keep-all;
-                                color: #fff;
-                            }
-                        }
-    
-                        .AboutWISH-info{
-                            width: 80%;
-                            height: max-content;
-                            display: flex;
-                            align-items: center;
-    
-                            p{
-                                font-size: 12px;
-                                color: #fff;
-                                font-family: $Raleway-font;
-                                word-break: keep-all;
-                            }
-                        }
-                    }
-    
-                    .AboutWISH-solutions{
-                        padding: 0 1rem;
-                        gap : 20px;
-    
-                        .solutions-item{
-                            width: 100%;
-                            height: 16rem;
-    
-                            .solution-icon{
-                                width: 100%;
-                                height: 6rem;
-                                margin-bottom: 0;
-                                font-size: 1.5rem;
-                                line-height: 6rem;
-                            }
-    
-                            .solution-content{
-                                display: flex;
-                                flex-direction: column;
-                                justify-content: space-between;
-                                align-items: center;
-                                width: 100%;
-                                height: 9rem;
-    
-                                .solution-title{
-                                    width: 100%;
-                                    height: 3rem;
-    
-                                    h2{
-                                        font-size: 12px;
-                                        font-family: $Raleway-font;
-                                        text-transform: uppercase;
-                                        text-align: center;
-                                        color: #fff;
-                                    }
-                                }
-    
-                                .solution-info{
-                                    width: 100%;
-                                    height: 5rem;
-    
-                                    p{
-                                        width: 100%;
-                                        font-size: 10px;
-                                        word-break: keep-all;
-                                        color: #fff;
-                                    }
-                                }
-    
-                            }
-                        }
-                    }
-                }
-            }
-    
-            .AboutSeason-container{
-                position: relative;
+                align-items: center;
                 width: 100%;
-                height: max-content;
-                padding : 50px 0;
-                background-color: #000;
-    
-                .Season-content{
-                    position: relative;
-                    width: 100%;
-                    height: 150px;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: space-between;
-                    align-items: center;
-                    margin-bottom: 5rem;
-    
-                    .Season-title{
-                        width: 100%;
-                        padding: 0;
-    
-                        h2{
-                            font-size: 1.2rem;
-                            line-height: 2rem;
-                            text-align: center;
-                            color: #fff;
-                        }
-                    }
-    
-                    .Season-info{
-                            width: 80%;
-                            padding: 0;
-    
-                        p{
-                            width: 100%;
-                            word-break: keep-all;
-                            font-family: $Raleway-font;
-                            font-size: 14px;
-                            text-align: center;
-                            color: #fff;
-                        }
-                    }
+                height: 9rem;
+
+                .solution-title {
+                  width: 100%;
+                  height: 3rem;
+
+                  h2 {
+                    font-size: 12px;
+                    font-family: $Raleway-font;
+                    text-transform: uppercase;
+                    text-align: center;
+                    color: #fff;
+                  }
                 }
-    
-                .Season-typeBox{
-                    position: relative;
+
+                .solution-info {
+                  width: 100%;
+                  height: 5rem;
+
+                  p {
                     width: 100%;
-                    height: max-content;
-                    display: grid;
-                    grid-template-columns: repeat(2, 1fr);
-                    gap: 10px;
-                    place-items: center;
-                    padding: 0 1rem;
-    
-                    .Season-item{
-                        width: 100%;
-                        height: 100%;
-                        text-align: center;
-    
-                        .Season-state{
-    
-                            .Season-name{
-    
-                                h3{
-                                    font-size: 14px;
-                                }
-                            }
-    
-                            .Season-date{
-    
-                                p{
-                                font-size: 10px;
-                                }
-                            }
-                        }
-                    }
+                    font-size: 10px;
+                    word-break: keep-all;
+                    color: #fff;
+                  }
                 }
+              }
             }
+          }
         }
+      }
+
+      .AboutSeason-container {
+        position: relative;
+        width: 100%;
+        height: max-content;
+        padding: 50px 0;
+        background-color: #000;
+
+        .Season-content {
+          position: relative;
+          width: 100%;
+          height: 150px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 5rem;
+
+          .Season-title {
+            width: 100%;
+            padding: 0;
+
+            h2 {
+              font-size: 1.2rem;
+              line-height: 2rem;
+              text-align: center;
+              color: #fff;
+            }
+          }
+
+          .Season-info {
+            width: 80%;
+            padding: 0;
+
+            p {
+              width: 100%;
+              word-break: keep-all;
+              font-family: $Raleway-font;
+              font-size: $font-size-base;
+              text-align: center;
+              color: #fff;
+            }
+          }
+        }
+
+        .Season-typeBox {
+          position: relative;
+          width: 100%;
+          height: max-content;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+          place-items: center;
+          padding: 0 1rem;
+
+          .Season-item {
+            width: 100%;
+            height: 100%;
+            text-align: center;
+
+            .Season-state {
+              .Season-name {
+                h3 {
+                  font-size: $font-size-base;
+                }
+              }
+
+              .Season-date {
+                p {
+                  font-size: 10px;
+                }
+              }
+            }
+          }
+        }
+      }
     }
+  }
 }

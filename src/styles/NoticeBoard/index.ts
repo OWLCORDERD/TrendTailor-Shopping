@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import { styled } from 'styled-components';
 
 const NoticeBoard: any = {};
 
@@ -36,7 +36,7 @@ NoticeBoard.TitleBox = styled.div`
 
 NoticeBoard.Title = styled.h2`
   line-height: 5rem;
-  font-family: "Raleway", sans-serif;
+  font-family: 'Raleway', sans-serif;
   font-size: 1.5rem;
   text-transform: uppercase;
 
@@ -72,7 +72,7 @@ NoticeBoard.List = styled.ul`
     position: relative;
     width: 100%;
     height: 5rem;
-    font-family: "TheJamsil", sans-serif;
+    font-family: 'TheJamsil', sans-serif;
 
     a {
       width: 100%;
@@ -85,7 +85,7 @@ NoticeBoard.List = styled.ul`
 
       h2 {
         display: inline-block;
-        font-size: 14px;
+        font-size: $font-size-base;
         font-weight: 700;
         line-height: 5rem;
 

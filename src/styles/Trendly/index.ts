@@ -250,7 +250,7 @@ Trendly.ChatBotMessage = styled.div`
   background-color: var(--border);
   border-radius: 20px;
   word-break: keep-all;
-  font-size: 14px;
+  font-size: $font-size-base;
   color: #fff;
 `;
 
@@ -513,7 +513,7 @@ Trendly.WarningText = styled.div`
   }
 
   .warning-txt {
-    font-size: 14px;
+    font-size: $font-size-base;
     font-weight: 500;
     color: var(--text-muted);
   }
@@ -536,7 +536,7 @@ Trendly.UserMessage = styled.div`
   border-radius: 20px;
   background-color: var(--colorMain);
   word-break: keep-all;
-  font-size: 14px;
+  font-size: $font-size-base;
   background-color: #fff;
   color: #333;
 `;
@@ -719,7 +719,7 @@ Trendly.ResultSection = styled.div`
 
             .product-maker {
               display: block;
-              font-size: 14px;
+              font-size: $font-size-base;
               color: rgb(70, 70, 70);
               font-weight: bold;
             }
@@ -798,7 +798,7 @@ Trendly.ResultError = styled.div`
       display: block;
       margin-top: 10px;
       text-align: center;
-      font-size: 14px;
+      font-size: $font-size-base;
       color: rgb(100, 100, 100);
     }
   }
@@ -902,7 +902,7 @@ Trendly.ChannelDetail = styled.div`
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 14px;
+      font-size: $font-size-base;
       color: #777;
 
       .title {
@@ -1295,7 +1295,7 @@ Trendly.ReportView = styled.div`
       gap: 8px;
       margin-bottom: 8px;
       color: var(--text);
-      font-size: 14px;
+      font-size: $font-size-base;
       font-weight: 600;
 
       svg {
@@ -1316,7 +1316,7 @@ Trendly.ReportView = styled.div`
   .report-empty {
     margin: 0;
     color: var(--text-muted);
-    font-size: 14px;
+    font-size: $font-size-base;
   }
 
   .skel-line {

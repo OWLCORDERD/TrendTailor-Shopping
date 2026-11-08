@@ -203,7 +203,9 @@ MyHome.Profile = styled.section`
     font-weight: 700;
     color: #fff;
     border: none;
-    transition: background 0.2s ease-in-out, transform 0.2s ease-in-out;
+    transition:
+      background 0.2s ease-in-out,
+      transform 0.2s ease-in-out;
 
     svg {
       transition: transform 0.2s ease-in-out;
@@ -238,7 +240,7 @@ MyHome.Profile = styled.section`
     }
 
     dt {
-      font-size: 14px;
+      font-size: $font-size-base;
       color: var(--text-muted);
     }
 
@@ -306,10 +308,12 @@ MyHome.Rail = styled.nav`
     position: relative;
     display: block;
     padding: 12px 16px;
-    border-radius: var(--r-rg);
+    border-radius: var(--r-md);
     font-size: 16px;
     color: var(--text-muted);
-    transition: color 0.2s ease-in-out, background 0.2s ease-in-out;
+    transition:
+      color 0.2s ease-in-out,
+      background 0.2s ease-in-out;
 
     &:hover,
     &:focus-visible {
@@ -373,7 +377,7 @@ MyHome.Consulting = styled.section`
     }
 
     time {
-      font-size: 14px;
+      font-size: $font-size-base;
       color: var(--text-muted);
     }
 
@@ -386,7 +390,7 @@ MyHome.Consulting = styled.section`
     blockquote {
       padding: 20px;
       background: var(--bg-card);
-      border-radius: var(--r-rg);
+      border-radius: var(--r-md);
       font-size: 16px;
       line-height: 1.6;
       word-break: keep-all;
@@ -394,7 +398,7 @@ MyHome.Consulting = styled.section`
       cite {
         display: block;
         margin-top: 12px;
-        font-size: 14px;
+        font-size: $font-size-base;
         font-style: normal;
         color: var(--text-muted);
       }
@@ -424,7 +428,7 @@ MyHome.Consulting = styled.section`
     &__thumb {
       position: relative;
       aspect-ratio: 4 / 5;
-      border-radius: var(--r-rg);
+      border-radius: var(--r-md);
       overflow: hidden;
       background: #fff;
 
@@ -437,7 +441,7 @@ MyHome.Consulting = styled.section`
     }
 
     &__brand {
-      font-size: 14px;
+      font-size: $font-size-base;
       color: var(--text-muted);
     }
 
@@ -520,7 +524,7 @@ MyHome.Activity = styled.section`
     gap: 20px;
     align-items: center;
     padding: 20px;
-    border-radius: var(--r-rg);
+    border-radius: var(--r-md);
     transition: background 0.2s ease-in-out;
 
     &:hover,
@@ -543,13 +547,13 @@ MyHome.Activity = styled.section`
     &__title {
       font-size: 16px;
       line-height: 1.45;
-      word-break: keep-all; 
+      word-break: keep-all;
       color: #fff;
     }
 
     &__sub {
       margin-top: 4px;
-      font-size: 14px;
+      font-size: $font-size-base;
       color: var(--text-muted);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -559,14 +563,16 @@ MyHome.Activity = styled.section`
     &__go {
       font-size: 20px;
       color: var(--text-muted);
-      transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
+      transition:
+        transform 0.2s ease-in-out,
+        color 0.2s ease-in-out;
     }
   }
 
   .activity-note {
     margin-top: 16px;
     padding: 0 20px;
-    font-size: 14px;
+    font-size: $font-size-base;
     color: var(--text-muted);
   }
 
@@ -639,11 +645,11 @@ MyHome.Style = styled.section`
     div {
       padding: 16px;
       background: var(--bg-card);
-      border-radius: var(--r-rg);
+      border-radius: var(--r-md);
     }
 
     dt {
-      font-size: 14px;
+      font-size: $font-size-base;
       color: var(--text-muted);
     }
 
@@ -699,11 +705,11 @@ MyHome.Admin = styled.section`
     div {
       padding: 20px;
       background: var(--bg-elev);
-      border-radius: var(--r-rg);
+      border-radius: var(--r-md);
     }
 
     dt {
-      font-size: 14px;
+      font-size: $font-size-base;
       color: var(--text-muted);
     }
 
@@ -721,7 +727,7 @@ MyHome.Admin = styled.section`
     gap: 16px;
     padding: 28px;
     background: var(--bg-elev);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-md);
 
     h3 {
       font-size: 20px;
@@ -752,7 +758,9 @@ MyHome.Admin = styled.section`
     font-weight: 700;
     color: #fff;
     border: none;
-    transition: background 0.2s ease-in-out, transform 0.2s ease-in-out;
+    transition:
+      background 0.2s ease-in-out,
+      transform 0.2s ease-in-out;
 
     &:hover:not(:disabled),
     &:focus-visible {
@@ -824,7 +832,7 @@ MyHome.Admin = styled.section`
       padding: 12px 16px;
       background: var(--bg-card);
       border-radius: 12px;
-      font-size: 14px;
+      font-size: $font-size-base;
     }
 
     .queue-status {
@@ -842,7 +850,7 @@ MyHome.Admin = styled.section`
       grid-template-columns: 72px minmax(0, 1fr);
       gap: 12px;
       padding: 8px 0;
-      font-size: 14px;
+      font-size: $font-size-base;
       line-height: 1.5;
       color: var(--text-muted);
       ${statusColor}

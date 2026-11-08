@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import React from "react";
-import styled from "styled-components";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import React from 'react';
+import styled from 'styled-components';
 
 const Inner = styled.div`
   position: relative;
@@ -52,7 +52,7 @@ const MainLogo = styled.div`
   width: 100%;
 
   .footer-logo {
-    font-family: "Raleway", sans-serif;
+    font-family: 'Raleway', sans-serif;
     font-weight: bold;
     text-transform: uppercase;
     font-size: 1.5rem;
@@ -74,8 +74,8 @@ const LogoInfo = styled.div`
   width: 100%;
 
   p {
-    font-size: 14px;
-    font-family: "TheJamsil", sans-serif;
+    font-size: $font-size-base;
+    font-family: 'TheJamsil', sans-serif;
     text-transform: uppercase;
     color: #fff;
   }
@@ -105,9 +105,9 @@ const MainMenu = styled.div`
 
       a {
         color: #fff;
-        font-size: 14px;
+        font-size: $font-size-base;
         font-weight: bold;
-        font-family: "TheJamsil", sans-serif;
+        font-family: 'TheJamsil', sans-serif;
       }
     }
   }
@@ -121,7 +121,7 @@ const Community = styled.div`
     width: 100%;
     line-height: 2rem;
     font-size: 1.2rem;
-    font-family: "Raleway", sans-serif;
+    font-family: 'Raleway', sans-serif;
     text-transform: uppercase;
     margin-bottom: 2rem;
     color: #fff;
@@ -138,9 +138,9 @@ const Community = styled.div`
 
       a {
         color: #fff;
-        font-size: 14px;
+        font-size: $font-size-base;
         font-weight: bold;
-        font-family: "TheJamsil", sans-serif;
+        font-family: 'TheJamsil', sans-serif;
       }
     }
   }
@@ -166,9 +166,9 @@ const CopyRight = styled.span`
   width: 100%;
   line-height: 3rem;
   text-transform: uppercase;
-  font-size: 14px;
+  font-size: $font-size-base;
   color: #fff;
-  font-family: "Raleway", sans-serif;
+  font-family: 'Raleway', sans-serif;
 
   @media screen and (max-width: 768px) {
     position: relative;
@@ -179,7 +179,7 @@ const CopyRight = styled.span`
 const Footer = () => {
   const route = usePathname();
 
-  return route.includes("/trendly") ? null : (
+  return route.includes('/trendly') ? null : (
     <footer>
       <Inner>
         <MainCont>
@@ -196,7 +196,7 @@ const Footer = () => {
           <MainMenu>
             <ul>
               <li>
-                <Link href='/about'>사이트 소개</Link>
+                <Link href="/about">사이트 소개</Link>
               </li>
 
               <li>
@@ -219,10 +219,10 @@ const Footer = () => {
                 <a>고객센터</a>
               </li>
               <li>
-                <Link href='/notice'>공지사항</Link>
+                <Link href="/notice">공지사항</Link>
               </li>
               <li>
-                <Link href='/trend'>패션 트렌드</Link>
+                <Link href="/trend">패션 트렌드</Link>
               </li>
             </ul>
           </Community>

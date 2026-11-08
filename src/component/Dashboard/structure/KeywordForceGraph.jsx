@@ -1,7 +1,13 @@
 'use client';
 
 import { D3TrendGraphManager } from '@/shared/lib/d3-graph-manager';
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { PiGraph } from 'react-icons/pi';
 import { DashboardContext } from '../../../../context/DashboardContext';
 
@@ -41,16 +47,7 @@ const KeywordForceGraph = () => {
 
       // d3 매니저 내부에서 nodes/links를 복사해 시뮬레이션하므로 컨텍스트 원본은 변경되지 않음
       const manager = new D3TrendGraphManager(svgRef.current, width, height);
-      manager.render(
-        tierData,
-        node => {
-          alert(
-            `[${node.rank}위] ${node.name}
-현재 키워드 의류 상세 팝업 서비스 구현중입니다.`
-          );
-        },
-        setFocusedNode
-      );
+      manager.render(tierData, null, setFocusedNode);
 
       managerRef.current = manager;
       setGraphData(tierData);
@@ -121,11 +118,15 @@ const KeywordForceGraph = () => {
             <dl className="keyword-insight__stats">
               <div>
                 <dt>수집 의류</dt>
-                <dd>{(insightNode.clothesCount ?? 0).toLocaleString('ko-KR')}개</dd>
+                <dd>
+                  {(insightNode.clothesCount ?? 0).toLocaleString('ko-KR')}개
+                </dd>
               </div>
               <div>
                 <dt>참여 브랜드</dt>
-                <dd>{(insightNode.brandTotalCount ?? 0).toLocaleString('ko-KR')}개</dd>
+                <dd>
+                  {(insightNode.brandTotalCount ?? 0).toLocaleString('ko-KR')}개
+                </dd>
               </div>
             </dl>
 
@@ -179,47 +180,47 @@ const KeywordForceGraph = () => {
         )}
       </aside>
 
-    <div className="keyword-force-graph">
-      <div className="keyword-force-graph__toolbar">
-        <div className="keyword-force-graph__toolbar-title">
-          <PiGraph aria-hidden />
-          <span>키워드 연관 그래프</span>
+      <div className="keyword-force-graph">
+        <div className="keyword-force-graph__toolbar">
+          <div className="keyword-force-graph__toolbar-title">
+            <PiGraph aria-hidden />
+            <span>키워드 연관 그래프</span>
+          </div>
+
+          <div className="keyword-force-graph__filter">
+            <label
+              className="keyword-force-graph__filter-label"
+              htmlFor="keyword-rank-tier"
+            >
+              노출 구간
+            </label>
+            <select
+              id="keyword-rank-tier"
+              className="keyword-force-graph__filter-select"
+              value={rankTier}
+              onChange={handleRankTierChange}
+              disabled={!graphMeta}
+            >
+              {(graphMeta?.availableTiers ?? ['top1-10']).map(tier => (
+                <option key={tier} value={tier}>
+                  {RANK_TIER_LABEL[tier]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {graphMeta && (
+            <span className="keyword-force-graph__toolbar-meta">
+              {rankRangeLabel} · 키워드 연관 링크 {graphMeta.linkCount}개 · 전체
+              키워드 {graphMeta.totalKeywords}개
+            </span>
+          )}
         </div>
 
-        <div className="keyword-force-graph__filter">
-          <label
-            className="keyword-force-graph__filter-label"
-            htmlFor="keyword-rank-tier"
-          >
-            노출 구간
-          </label>
-          <select
-            id="keyword-rank-tier"
-            className="keyword-force-graph__filter-select"
-            value={rankTier}
-            onChange={handleRankTierChange}
-            disabled={!graphMeta}
-          >
-            {(graphMeta?.availableTiers ?? ['top1-10']).map(tier => (
-              <option key={tier} value={tier}>
-                {RANK_TIER_LABEL[tier]}
-              </option>
-            ))}
-          </select>
+        <div className="keyword-force-graph__container">
+          <svg ref={svgRef} width="100%" height="100%"></svg>
         </div>
-
-        {graphMeta && (
-          <span className="keyword-force-graph__toolbar-meta">
-            {rankRangeLabel} · 키워드 연관 링크 {graphMeta.linkCount}개 · 전체
-            키워드 {graphMeta.totalKeywords}개
-          </span>
-        )}
       </div>
-
-      <div className="keyword-force-graph__container">
-        <svg ref={svgRef} width="100%" height="100%"></svg>
-      </div>
-    </div>
     </>
   );
 };

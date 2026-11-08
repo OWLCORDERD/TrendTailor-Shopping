@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import { styled } from 'styled-components';
 
 const TrendConsultant: any = {};
 
@@ -18,7 +18,7 @@ TrendConsultant.Title = styled.p`
   width: 100%;
   line-height: 60px;
   font-size: 40px;
-  font-family: "Raleway", sans-serif;
+  font-family: 'Raleway', sans-serif;
   font-weight: 300;
   color: #fff !important;
   text-align: center;
@@ -56,7 +56,7 @@ TrendConsultant.ProfileBox = styled.div`
       position: absolute;
       top: 0;
       left: 0;
-      content: "";
+      content: '';
       width: 100%;
       height: 100%;
       z-index: 1;
@@ -133,7 +133,7 @@ TrendConsultant.ProfileBox = styled.div`
         margin-top: 0;
 
         .index {
-          font-size: 14px;
+          font-size: $font-size-base;
         }
         .name {
           font-size: 20px;
@@ -148,7 +148,7 @@ TrendConsultant.ProfileBox = styled.div`
           font-size: 16px;
         }
         .desc {
-          font-size: 14px;
+          font-size: $font-size-base;
         }
       }
     }
@@ -177,9 +177,9 @@ TrendConsultant.VideoBox = styled.div`
 
     .slide-pagination {
       color: #fff;
-      font-size: 16px;
+      font-size: $font-size-md;
       font-weight: bold;
-      font-family: "TheJamsil", sans-serif;
+      font-family: 'TheJamsil', sans-serif;
     }
 
     .btn-wrap {
@@ -258,7 +258,7 @@ TrendConsultant.VideoBox = styled.div`
           top: 0;
           left: 0;
           opacity: 1;
-          content: "";
+          content: '';
           width: 100%;
           height: 100%;
           z-index: 1;
@@ -301,8 +301,8 @@ TrendConsultant.VideoBox = styled.div`
               word-break: keep-all;
               width: 80%;
               color: #fff;
-              font-family: "TheJamsil", sans-serif;
-              font-size: 16px;
+              font-family: 'TheJamsil', sans-serif;
+              font-size: $font-size-md;
               font-weight: bold;
             }
           }
@@ -310,7 +310,7 @@ TrendConsultant.VideoBox = styled.div`
           .video-channel {
             & > span {
               color: #fff;
-              font-size: 14px;
+              font-size: $font-size-base;
               font-weight: 300;
               line-height: 40px;
             }
@@ -377,8 +377,8 @@ TrendConsultant.VideoBox = styled.div`
                 word-break: keep-all;
                 width: 80%;
                 color: #fff;
-                font-family: "TheJamsil", sans-serif;
-                font-size: 14px;
+                font-family: 'TheJamsil', sans-serif;
+                font-size: $font-size-base;
                 font-weight: bold;
               }
             }

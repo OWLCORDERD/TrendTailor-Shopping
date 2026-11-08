@@ -156,19 +156,31 @@ export class D3TrendGraphManager {
         }
       });
 
-    // 노드 원형(Circle) 채우기
+    // 마우스 판정 전용 원 (반경 고정)
+    // - 호버 시 stroke 두께 변화 · 등장 애니메이션(r: 0 → val)과 무관하게 판정 경계를 유지해
+    //   원 가장자리에서 enter/leave가 반복되며 깜빡이는 현상 방지
+    // - fill: 'none'은 이벤트를 받지 않으므로 transparent 사용
+    node
+      .append('circle')
+      .attr('class', 'hit-area')
+      .attr('r', d => d.val + 6)
+      .attr('fill', 'transparent');
+
+    // 노드 원형(Circle) 채우기 - 시각 요소는 마우스 판정에서 제외
     const circle = node
       .append('circle')
       .attr('r', d => d.val)
       .attr('fill', d => this.getRankColor(d.rank))
       .attr('fill-opacity', 0.16)
       .attr('stroke', d => this.getRankColor(d.rank))
-      .attr('stroke-width', 1.5);
+      .attr('stroke-width', 1.5)
+      .style('pointer-events', 'none');
 
     const dot = node
       .append('circle')
       .attr('r', d => d.val / 2)
-      .attr('fill', d => this.getRankColor(d.rank));
+      .attr('fill', d => this.getRankColor(d.rank))
+      .style('pointer-events', 'none');
 
     // 최초 렌더 시 순위 순서대로 노드 등장 (모션 최소화 설정 시 생략)
     if (!reduceMotion) {
@@ -205,7 +217,8 @@ export class D3TrendGraphManager {
       .attr('text-anchor', 'middle')
       .attr('fill', '#E2E8F0')
       .attr('font-size', d => (d.type === 'keyword' ? '14px' : '11px'))
-      .attr('font-weight', d => (d.type === 'keyword' ? 'bold' : 'normal'));
+      .attr('font-weight', d => (d.type === 'keyword' ? 'bold' : 'normal'))
+      .style('pointer-events', 'none');
 
     // 키워드 노드 상세 정보 툴팁 레이어
     const tooltipLayer = this.gContainer
@@ -279,7 +292,13 @@ export class D3TrendGraphManager {
     this.focusHandler = highlight;
 
     const enter = function (this: SVGGElement, _: unknown, d: GraphNode) {
+      // 같은 노드에 대한 중복 enter(raise로 인한 DOM 재배치 등)는 무시
+      if (hoveredNode?.id === d.id) return;
+
       hoveredNode = d;
+      // 호버 중에는 노드 위치를 고정해 시뮬레이션 잔여 움직임으로 커서가 벗어나지 않도록 처리
+      d.fx = d.x;
+      d.fy = d.y;
       d3.select(this).raise();
       tooltipLayer.raise();
       showTooltip(d);
@@ -287,7 +306,10 @@ export class D3TrendGraphManager {
       onNodeFocus?.(d);
     };
 
-    const leave = () => {
+    const leave = (_: unknown, d: GraphNode) => {
+      // 고정 해제 (드래그 중이면 drag 핸들러가 다음 이벤트에서 다시 고정)
+      d.fx = null;
+      d.fy = null;
       hoveredNode = null;
       hideTooltip();
       highlight(null);

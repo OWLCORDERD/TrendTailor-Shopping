@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
 const ClothesPeed: any = {};
 
@@ -32,7 +32,7 @@ ClothesPeed.Title = styled.h2`
   width: 100%;
   font-size: 1.8rem;
   text-transform: uppercase;
-  font-family: "TheJamsil", sans-serif;
+  font-family: 'TheJamsil', sans-serif;
   line-height: 5rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -51,7 +51,7 @@ ClothesPeed.Title = styled.h2`
 ClothesPeed.Info = styled.p`
   width: 100%;
   font-size: 15px;
-  font-family: "TheJamsil", sans-serif;
+  font-family: 'TheJamsil', sans-serif;
   text-align: center;
   line-height: 3rem;
 
@@ -135,7 +135,7 @@ ClothesPeed.ProductImg = styled.div`
 ClothesPeed.ProductInfo = styled.div`
   width: 100%;
   height: 10rem;
-  font-family: "TheJamsil", sans-serif;
+  font-family: 'TheJamsil', sans-serif;
   overflow: hidden;
 `;
 
@@ -173,7 +173,7 @@ ClothesPeed.ProductMall = styled.div`
 
 ClothesPeed.ProductPrice = styled.span`
   width: 100%;
-  font-size: 14px;
+  font-size: $font-size-base;
   font-weight: bold;
   line-height: 4rem;
 
@@ -201,7 +201,7 @@ ClothesPeed.ViewMoreButton = styled.div`
   cursor: pointer;
 
   span {
-    font-family: "Raleway", sans-serif;
+    font-family: 'Raleway', sans-serif;
     font-weight: bold;
     text-transform: uppercase;
     font-size: 13px;

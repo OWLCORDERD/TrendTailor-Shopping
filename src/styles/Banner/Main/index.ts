@@ -1,70 +1,70 @@
-import { styled, StyledObject } from "styled-components";
-import { motion } from "framer-motion";
-import { fontPacifico, fontRaleway } from "@/styles/fontFamilies";
+import { styled, StyledObject } from 'styled-components';
+import { motion } from 'framer-motion';
+import { fontPacifico, fontRaleway } from '@/styles/fontFamilies';
 
 const MainBanner: any = {};
 const KeywordPreviewMotion = {
   KeywordPreview: {
-    maxWidth: "1450px",
-    margin: "0 auto",
-    display: "flex",
-    gap: "50px",
-    minHeight: "550px",
-    padding: "2rem 3.25rem",
+    maxWidth: '1450px',
+    margin: '0 auto',
+    display: 'flex',
+    gap: '50px',
+    minHeight: '550px',
+    padding: '2rem 3.25rem',
 
-    ".reset-btn": {
-      display: "block",
-      width: "25px",
-      height: "25px",
-      fill: "#fff",
-      marginBottom: "20px",
-      cursor: "pointer",
+    '.reset-btn': {
+      display: 'block',
+      width: '25px',
+      height: '25px',
+      fill: '#fff',
+      marginBottom: '20px',
+      cursor: 'pointer',
     },
   } as StyledObject,
   Keyword: {
-    width: "450px",
-    backgroundColor: "rgba(0, 0, 0, 0.8)",
-    borderRadius: "20px",
-    padding: "30px",
+    width: '450px',
+    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    borderRadius: '20px',
+    padding: '30px',
   } as StyledObject,
   KeywordTitle: {
-    display: "flex",
-    alignItems: "center",
-    gap: "10px",
-    fontSize: "18px",
-    textTransform: "uppercase",
-    color: "#fff",
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    fontSize: '18px',
+    textTransform: 'uppercase',
+    color: '#fff',
   } as StyledObject,
   PreviewImage: {
-    position: "relative",
-    display: "block",
-    width: "150px",
-    height: "150px",
-    backgroundColor: "#eee",
-    marginTop: "20px",
-    borderRadius: "50%",
-    overflow: "hidden",
+    position: 'relative',
+    display: 'block',
+    width: '150px',
+    height: '150px',
+    backgroundColor: '#eee',
+    marginTop: '20px',
+    borderRadius: '50%',
+    overflow: 'hidden',
 
-    "& > img": {
-      width: "100%",
-      height: "100%",
-      objectFit: "cover",
+    '& > img': {
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover',
     },
   } as StyledObject,
   KeywordDescription: {
-    display: "block",
-    wordWrap: "break-word",
-    marginTop: "20px",
-    fontSize: "14px",
-    fontWeight: "400",
-    color: "#fff",
+    display: 'block',
+    wordWrap: 'break-word',
+    marginTop: '20px',
+    fontSize: '14px',
+    fontWeight: '400',
+    color: '#fff',
   } as StyledObject,
 
   RelatedClothes: {
-    width: "950px",
-    backgroundColor: "rgba(0, 0, 0, 0.8)",
-    borderRadius: "20px",
-    padding: "15px 30px",
+    width: '950px',
+    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    borderRadius: '20px',
+    padding: '15px 30px',
   } as StyledObject,
 };
 
@@ -220,7 +220,7 @@ MainBanner.FilterTab = styled.div`
     border: none;
     border-bottom: 2px solid transparent;
     color: rgba(205, 205, 205, 0.5);
-    font-size: 14px;
+    font-size: $font-size-base;
     font-family: ${fontRaleway};
     font-weight: bold;
     cursor: pointer;

@@ -247,7 +247,7 @@ Dashboard.Hero = styled.section`
         max-width: 80%;
         word-break: keep-all;
         color: var(--text-muted);
-        font-size: 14px;
+        font-size: $font-size-base;
         line-height: 1.6;
       }
 
@@ -277,9 +277,14 @@ Dashboard.Hero = styled.section`
       display: flex;
       flex-direction: column;
       gap: 20px;
+      /* 높이 고정: 포커스 키워드마다 칩 개수가 달라 패널 높이가 바뀌면
+         같은 grid 행을 공유하는 그래프 영역까지 리사이즈되어, 노드 가장자리 호버 시
+         노드가 움직이며 enter/leave가 반복되던 문제 방지 (실측 최대 469px) */
+      height: 480px;
+      overflow: hidden;
       margin: 0 32px 32px;
       padding: 24px;
-      border-radius: var(--r-rg);
+      border-radius: var(--r-md);
       background: var(--bg-card);
       border: 1px solid var(--border);
       word-break: keep-all;
@@ -346,6 +351,12 @@ Dashboard.Hero = styled.section`
         gap: 8px;
       }
 
+      /* 연관 키워드 칩이 많을 때는 패널 높이 대신 칩 영역 내부 스크롤로 흡수 */
+      &__group:last-of-type .keyword-insight__chips {
+        max-height: 76px;
+        overflow-y: auto;
+      }
+
       &__caption,
       &__hint,
       &__empty {
@@ -407,6 +418,8 @@ Dashboard.Hero = styled.section`
 
       @media screen and (max-width: 1040px) {
         order: 1;
+        /* 세로 배치에서는 그래프 아래에 위치해 그래프 크기에 영향이 없으므로 자동 높이 */
+        height: auto;
         margin: 0;
         border-radius: 0;
         border-width: 1px 0 0;
