@@ -78,6 +78,23 @@
       }
     }
 
+    // 2026.11.30 개인정보처리방침 (긴 문서형 모달: 본문 영역만 스크롤)
+    &.is-privacy {
+      width: min(760px, calc(100vw - 32px));
+      padding: 12px 0 50px;
+
+      .modal-header {
+        height: 44px;
+        padding: 0 12px;
+      }
+
+      .modal-cont {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+      }
+    }
+
     .modal-header {
       display: flex;
       align-items: center;
@@ -417,10 +434,167 @@
       }
     }
   }
+
+  // 2026.11.30 개인정보처리방침 모달 컨텐츠
+  .privacy-policy {
+    display: flex;
+    flex-direction: column;
+    font-family: $Jamsil-font;
+    color: $color-txt;
+    word-break: keep-all;
+
+    &__head {
+      padding: 0 40px 16px;
+      border-bottom: 1px solid $color-sub-1;
+    }
+
+    &__title {
+      font-size: $font-size-xl;
+      font-weight: 700;
+      color: $color-main;
+    }
+
+    &__date {
+      margin-top: 4px;
+      font-size: $font-size-base;
+      color: #5d5d5d;
+    }
+
+    &__body {
+      max-height: min(600px, calc(100dvh - 260px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 24px 40px 32px;
+      font-size: $font-size-md;
+      line-height: 1.7;
+
+      &:focus-visible {
+        outline: 2px solid $color-accent;
+        outline-offset: -2px;
+      }
+    }
+
+    &__intro {
+      margin-bottom: 8px;
+    }
+
+    &__section {
+      margin-top: 28px;
+
+      h3 {
+        margin-bottom: 10px;
+        font-size: $font-size-lg;
+        font-weight: 700;
+        color: $color-main;
+      }
+
+      p + p,
+      p + ul,
+      .privacy-policy__table + p {
+        margin-top: 8px;
+      }
+
+      ul {
+        padding-left: 0;
+
+        li {
+          position: relative;
+          padding-left: 14px;
+
+          &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.8em;
+            width: 5px;
+            height: 1px;
+            background-color: $color-txt;
+          }
+
+          & + li {
+            margin-top: 4px;
+          }
+        }
+      }
+
+      a {
+        color: $color-accent;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:focus-visible {
+          outline: 2px solid $color-accent;
+          outline-offset: 2px;
+        }
+      }
+    }
+
+    &__table {
+      margin: 4px 0 8px;
+      overflow-x: auto;
+
+      table {
+        width: 100%;
+        min-width: 480px;
+        border-collapse: collapse;
+        font-size: $font-size-base;
+        line-height: 1.6;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        border: 1px solid $color-sub-1;
+        text-align: left;
+        vertical-align: top;
+        white-space: pre-line;
+      }
+
+      thead th {
+        background-color: $color-sub-1;
+        font-weight: 700;
+      }
+
+      tbody th {
+        width: 26%;
+        font-weight: 500;
+      }
+    }
+
+    &__officer {
+      display: grid;
+      gap: 4px;
+      margin-top: 10px;
+
+      div {
+        display: flex;
+        gap: 12px;
+      }
+
+      dt {
+        min-width: 56px;
+        font-weight: 700;
+      }
+
+      dd {
+        margin: 0;
+      }
+    }
+  }
 }
 
 @include mobile {
   .alert-modal {
+    .privacy-policy {
+      &__head {
+        padding: 0 20px 14px;
+      }
+
+      &__body {
+        padding: 20px 20px 28px;
+      }
+    }
+
     .modal-inner.is-recent-chats {
       width: calc(100vw - 24px);
       padding: 18px 16px 24px;

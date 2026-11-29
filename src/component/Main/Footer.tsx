@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React from 'react';
+import React, { useContext } from 'react';
 import styled from 'styled-components';
+import { ModalContext } from '../../../context/ModalContext';
 
 const Inner = styled.div`
   position: relative;
@@ -103,11 +104,21 @@ const MainMenu = styled.div`
       width: calc(100% / 3);
       line-height: 3rem;
 
-      a {
+      a,
+      button {
         color: #fff;
-        font-size: $font-size-base;
+        font-size: var(--font-size-base);
         font-weight: bold;
         font-family: 'TheJamsil', sans-serif;
+        padding: 0;
+        border: none;
+        background: none;
+        cursor: pointer;
+
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
       }
     }
   }
@@ -136,11 +147,21 @@ const Community = styled.div`
       width: calc(100% / 3);
       line-height: 3rem;
 
-      a {
+      a,
+      button {
         color: #fff;
-        font-size: $font-size-base;
+        font-size: var(--font-size-base);
         font-weight: bold;
         font-family: 'TheJamsil', sans-serif;
+        padding: 0;
+        border: none;
+        background: none;
+        cursor: pointer;
+
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
       }
     }
   }
@@ -178,6 +199,16 @@ const CopyRight = styled.span`
 
 const Footer = () => {
   const route = usePathname();
+  const { modalOpen } = useContext(ModalContext);
+
+  // 2026.11.30 개인정보처리방침 모달 열기
+  const openPrivacyPolicy = () => {
+    modalOpen?.({
+      title: '개인정보처리방침',
+      type: 'privacy',
+      dynamicComponent: 'PrivacyPolicy',
+    });
+  };
 
   return route.includes('/trendly') ? null : (
     <footer>
@@ -200,11 +231,9 @@ const Footer = () => {
               </li>
 
               <li>
-                <a>이용안내</a>
-              </li>
-
-              <li>
-                <a>개인정보처리방침</a>
+                <button type="button" onClick={openPrivacyPolicy}>
+                  개인정보처리방침
+                </button>
               </li>
             </ul>
           </MainMenu>
@@ -216,13 +245,7 @@ const Footer = () => {
 
             <ul>
               <li>
-                <a>고객센터</a>
-              </li>
-              <li>
                 <Link href="/notice">공지사항</Link>
-              </li>
-              <li>
-                <Link href="/trend">패션 트렌드</Link>
               </li>
             </ul>
           </Community>

@@ -70,15 +70,15 @@ const useBreadcurmbSetting = (currentPath: string) => {
       isNavigate: true, // 네비게이션 활성화 여부
       children: [],
     },
-    // {
-    //   id: 6,
-    //   menuUrl: "/trend-keyword",
-    //   menuName: "트랜드 키워드",
-    //   menuIcon: PiTreeStructureLight,
-    //   menuDepth: 1,
-    //   isNavigate: true, // 네비게이션 활성화 여부
-    //   children: [],
-    // },
+    {
+      id: 6,
+      menuUrl: '/trend',
+      menuName: '트랜드 키워드',
+      menuIcon: PiTreeStructureLight,
+      menuDepth: 1,
+      isNavigate: true, // 네비게이션 활성화 여부
+      children: [],
+    },
     {
       id: 7,
       menuUrl: '/mypage',

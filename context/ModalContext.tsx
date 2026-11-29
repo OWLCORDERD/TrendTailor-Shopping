@@ -154,7 +154,7 @@ export const ModalProvider = ({ children }: ReactType) => {
       {showModal && (
         <div className="alert-modal">
           <motion.div
-            className={`modal-inner${type === 'recent-chats' ? ' is-recent-chats' : ''}`}
+            className={`modal-inner${type === 'recent-chats' ? ' is-recent-chats' : ''}${type === 'privacy' ? ' is-privacy' : ''}`}
             variants={animateVariants}
             animate="animate"
             initial="initial"

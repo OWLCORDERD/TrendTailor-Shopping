@@ -1,425 +1,632 @@
+/* Hallmark · shape: Product Tour (stage hero, rail, figures, split, list, close) · genre: modern-minimal · theme: brand (TrendTailor _tokens.scss) · redesign: full
+ * paper: #0a1440 · accent: #3b5bff · display: TheJamsil 700 · body: TheJamsil 300/500 · hero: Stage · nav: kept · footer: kept · signature: the live keyword graph, recorded from the dashboard, playing beside the headline
+ * axes: navy/jamsil-bold/blue · posture: stage · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, only two real screens are capturable without a login; the dashboard section carries live counts instead of a third screenshot */
+/* Hallmark · dropped all legacy copy (four services, seasonal collection) · the user retired it as unrelated to the current platform */
+
 @use 'tokens' as *;
 
-.main {
-  position: relative;
-  width: 100%;
-  height: 100%;
+// ------------------------------------------------------------
+// 소개 페이지 토큰 (프로젝트 _tokens.scss 값을 CSS 변수로 선언)
+// ------------------------------------------------------------
+.about {
+  --about-paper: #{$color-main};
+  --about-surface: #{$color-bg-elev};
+  --about-surface-strong: #{$color-bg-card};
+  --about-line: #{$color-border};
+  --about-text: #{$color-text};
+  --about-muted: #{$color-text-muted};
+  --about-accent: #{$color-accent};
+  --about-accent-hover: #{$color-accent-hover};
+  --about-accent-soft: #{$color-accent-soft};
+  --about-cool: #{$color-cool};
+  --about-font: #{$font-jamsil};
 
-  .MainBanner-container {
-    position: relative;
-    top: 0;
-    left: 0;
+  --about-radius-outer: #{$radius-lg};
+  --about-radius-inner: #{$radius-sm};
+  --about-gap: 48px;
+  --about-section-gap: 160px;
+  --about-measure: 34rem;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--about-section-gap);
+  padding-top: 24px;
+  color: var(--about-text);
+  font-family: var(--about-font);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.7;
+  word-break: keep-all;
+
+  ::selection {
+    background: var(--about-accent);
+    color: var(--about-text);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--about-font);
+    font-weight: 700;
+    color: var(--about-text);
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  img {
+    display: block;
     width: 100%;
-    height: 100%;
-    padding: 6.25rem;
-    background-color: #000;
+    height: auto;
+  }
 
-    .AboutWISH-container {
-      position: relative;
-      width: 100%;
-      height: 50rem;
-      display: flex;
-      justify-content: space-between;
+  figure {
+    margin: 0;
+    min-width: 0;
 
-      .AboutWISH-section {
-        width: 100%;
-        height: 100%;
-        display: flex;
-
-        .AboutWISH-titleBox {
-          flex: 5;
-          height: 100%;
-
-          .AboutWISH-index {
-            width: 100%;
-            margin-bottom: 3rem;
-
-            span {
-              font-size: 1rem;
-              font-family: $Raleway-font;
-              line-height: 3rem;
-              font-weight: bold;
-              text-transform: uppercase;
-              color: #fff;
-            }
-          }
-
-          .AboutWISH-title {
-            width: 60%;
-            margin-bottom: 3rem;
-
-            h1 {
-              width: 100%;
-              font-size: 2rem;
-              font-family: $Raleway-font;
-              font-weight: 100;
-              word-break: keep-all;
-              color: #fff;
-            }
-          }
-
-          .AboutWISH-info {
-            width: 50%;
-            height: 10rem;
-            display: flex;
-            align-items: center;
-
-            p {
-              font-size: 1rem;
-              color: #fff;
-              font-family: $Raleway-font;
-            }
-          }
-        }
-
-        .AboutWISH-solutions {
-          flex: 5;
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 10rem;
-          place-items: center;
-
-          .solutions-item {
-            width: 20rem;
-            height: 20rem;
-            text-align: center;
-            cursor: default;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-
-            .solution-icon {
-              width: 100%;
-              height: 6rem;
-              margin-bottom: 2rem;
-
-              svg {
-                font-size: 35px;
-              }
-            }
-
-            .solution-content {
-              display: flex;
-              flex-direction: column;
-              justify-content: space-between;
-              align-items: center;
-              width: 100%;
-              height: 12rem;
-
-              .solution-title {
-                width: 80%;
-                height: 3rem;
-
-                h2 {
-                  font-size: 1rem;
-                  font-family: $Raleway-font;
-                  text-transform: uppercase;
-                  text-align: center;
-                  color: #fff;
-                }
-              }
-
-              .solution-info {
-                width: 80%;
-                height: 6rem;
-
-                p {
-                  width: 100%;
-                  font-size: 12px;
-                  font-family: $Jamsil-font;
-                  word-break: keep-all;
-                  color: #fff;
-                }
-              }
-            }
-          }
-        }
-      }
+    img {
+      border: 1px solid var(--about-line);
+      border-radius: var(--about-radius-outer);
     }
 
-    .AboutSeason-container {
-      position: relative;
-      width: 100%;
-      height: 40rem;
-      margin-top: 6.25rem;
-      background-color: #000;
-
-      .Season-content {
-        position: relative;
-        width: 100%;
-        height: 10rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 5rem;
-
-        .Season-title {
-          width: 100%;
-
-          h2 {
-            font-size: 2.2rem;
-            font-family: $Raleway-font;
-            line-height: 10rem;
-            color: #fff;
-          }
-        }
-
-        .Season-info {
-          width: 50%;
-
-          p {
-            width: 100%;
-            word-break: keep-all;
-            font-family: $Raleway-font;
-            font-size: 1rem;
-            color: #fff;
-          }
-        }
-      }
-
-      .Season-typeBox {
-        position: relative;
-        width: 100%;
-        height: max-content;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 100px;
-        place-items: center;
-
-        .Season-item {
-          width: 100%;
-          height: 100%;
-          text-align: center;
-
-          .Season-icon {
-            width: 100%;
-            text-align: center;
-            line-height: 10rem;
-          }
-
-          .Season-state {
-            width: 100%;
-            color: #fff;
-            text-transform: uppercase;
-
-            .Season-name {
-              h3 {
-                font-family: $Raleway-font;
-                font-size: 1rem;
-                line-height: 5rem;
-                color: #fff;
-              }
-            }
-
-            .Season-date {
-              p {
-                font-family: $Raleway-font;
-                font-size: $font-size-base;
-                line-height: 5rem;
-                color: #fff;
-              }
-            }
-          }
-        }
-      }
+    figcaption {
+      margin-top: 12px;
+      font-size: 0.875rem;
+      color: var(--about-muted);
     }
   }
 }
 
-@media screen and (max-width: 768px) {
-  .main {
-    .MainBanner-container {
-      height: max-content;
-      padding: 2rem 0;
+// ------------------------------------------------------------
+// 공통: 섹션 헤드, 버튼, 링크
+// ------------------------------------------------------------
+.about-head {
+  max-width: var(--about-measure);
+  margin-bottom: var(--about-gap);
+}
 
-      .AboutWISH-container {
-        position: relative;
-        width: 100%;
-        height: max-content;
-        display: flex;
-        justify-content: space-between;
-        padding: 50px 0;
+.about-head__title {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.3;
+}
 
-        .AboutWISH-section {
-          width: 100%;
-          height: 100%;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          padding: 0;
+.about-head__desc {
+  margin-top: 16px;
+  max-width: var(--about-measure);
+  font-size: 1.0625rem;
+  color: var(--about-muted);
+}
 
-          .AboutWISH-titleBox {
-            margin-bottom: 2rem;
-            padding: 0 2rem;
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
 
-            .AboutWISH-index {
-              width: 100%;
-              margin-bottom: 2rem;
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: var(--about-radius-inner);
+  font-family: var(--about-font);
+  font-size: 1rem;
+  font-weight: 500;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 
-              span {
-                font-size: $font-size-base;
-                font-family: $Raleway-font;
-                line-height: 3rem;
-              }
-            }
+  &:focus-visible {
+    outline: 2px solid var(--about-cool);
+    outline-offset: 3px;
+    transition: none;
+  }
 
-            .AboutWISH-title {
-              width: 100%;
-              margin-bottom: 2rem;
+  &:active {
+    transform: translateY(1px);
+  }
+}
 
-              h1 {
-                width: 100%;
-                font-size: 1.2rem;
-                font-weight: 100;
-                word-break: keep-all;
-                color: #fff;
-              }
-            }
+.about-btn--primary {
+  background-color: var(--about-accent);
+  color: var(--about-text);
 
-            .AboutWISH-info {
-              width: 80%;
-              height: max-content;
-              display: flex;
-              align-items: center;
+  &:hover {
+    background-color: var(--about-accent-hover);
+  }
+}
 
-              p {
-                font-size: 12px;
-                color: #fff;
-                font-family: $Raleway-font;
-                word-break: keep-all;
-              }
-            }
-          }
+.about-btn--ghost {
+  border-color: var(--about-line);
+  color: var(--about-text);
 
-          .AboutWISH-solutions {
-            padding: 0 1rem;
-            gap: 20px;
+  &:hover {
+    border-color: var(--about-accent);
+    background-color: var(--about-accent-soft);
+  }
+}
 
-            .solutions-item {
-              width: 100%;
-              height: 16rem;
+.about-link {
+  display: inline-block;
+  font-weight: 500;
+  color: var(--about-text);
+  text-decoration: underline;
+  text-decoration-color: var(--about-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s ease;
 
-              .solution-icon {
-                width: 100%;
-                height: 6rem;
-                margin-bottom: 0;
-                font-size: 1.5rem;
-                line-height: 6rem;
-              }
+  &:hover {
+    color: var(--about-cool);
+  }
 
-              .solution-content {
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                align-items: center;
-                width: 100%;
-                height: 9rem;
+  &:active {
+    color: var(--about-accent-hover);
+  }
 
-                .solution-title {
-                  width: 100%;
-                  height: 3rem;
+  &:focus-visible {
+    outline: 2px solid var(--about-cool);
+    outline-offset: 4px;
+    border-radius: 2px;
+    transition: none;
+  }
+}
 
-                  h2 {
-                    font-size: 12px;
-                    font-family: $Raleway-font;
-                    text-transform: uppercase;
-                    text-align: center;
-                    color: #fff;
-                  }
-                }
+.about-note {
+  font-size: 0.875rem;
+  color: var(--about-muted);
+}
 
-                .solution-info {
-                  width: 100%;
-                  height: 5rem;
+// ------------------------------------------------------------
+// 1. Hero
+// ------------------------------------------------------------
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--about-gap);
+  min-height: min(620px, calc(100dvh - 180px));
+}
 
-                  p {
-                    width: 100%;
-                    font-size: 10px;
-                    word-break: keep-all;
-                    color: #fff;
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+.about-hero__shot {
+  justify-self: end;
+  width: 100%;
+  max-width: 400px;
+}
 
-      .AboutSeason-container {
-        position: relative;
-        width: 100%;
-        height: max-content;
-        padding: 50px 0;
-        background-color: #000;
+.about-hero__video {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--about-line);
+  border-radius: var(--about-radius-outer);
 
-        .Season-content {
-          position: relative;
-          width: 100%;
-          height: 150px;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 5rem;
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 822 / 944;
+    object-fit: cover;
+  }
+}
 
-          .Season-title {
-            width: 100%;
-            padding: 0;
+.about-hero__video-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--about-line);
+  border-radius: var(--about-radius-inner);
+  background-color: var(--about-paper);
+  color: var(--about-text);
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 
-            h2 {
-              font-size: 1.2rem;
-              line-height: 2rem;
-              text-align: center;
-              color: #fff;
-            }
-          }
+  &:hover {
+    border-color: var(--about-accent);
+    background-color: var(--about-surface);
+  }
 
-          .Season-info {
-            width: 80%;
-            padding: 0;
+  &:focus-visible {
+    outline: 2px solid var(--about-cool);
+    outline-offset: 2px;
+    transition: none;
+  }
 
-            p {
-              width: 100%;
-              word-break: keep-all;
-              font-family: $Raleway-font;
-              font-size: $font-size-base;
-              text-align: center;
-              color: #fff;
-            }
-          }
-        }
+  &:active {
+    background-color: var(--about-surface-strong);
+  }
+}
 
-        .Season-typeBox {
-          position: relative;
-          width: 100%;
-          height: max-content;
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 10px;
-          place-items: center;
-          padding: 0 1rem;
+.about-hero__title {
+  font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+  line-height: 1.2;
+}
 
-          .Season-item {
-            width: 100%;
-            height: 100%;
-            text-align: center;
+.about-hero__lede {
+  margin: 24px 0 40px;
+  max-width: 26rem;
+  font-size: 1.125rem;
+  color: var(--about-muted);
+}
 
-            .Season-state {
-              .Season-name {
-                h3 {
-                  font-size: $font-size-base;
-                }
-              }
+// ------------------------------------------------------------
+// 2. 월별 수집 흐름
+// ------------------------------------------------------------
+.about-pipeline__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--about-gap);
+  border-top: 1px solid var(--about-line);
+}
 
-              .Season-date {
-                p {
-                  font-size: 10px;
-                }
-              }
-            }
-          }
-        }
+.about-pipeline__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 16px;
+  padding-top: 32px;
+}
+
+.about-pipeline__num {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--about-surface-strong);
+  -webkit-text-stroke: 1px var(--about-muted);
+}
+
+.about-pipeline__icon {
+  font-size: 1.5rem;
+  color: var(--about-cool);
+  align-self: center;
+}
+
+.about-pipeline__title {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  align-self: center;
+}
+
+.about-pipeline__desc {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+  color: var(--about-muted);
+}
+
+// ------------------------------------------------------------
+// 3. 대시보드 (실집계 수치)
+// ------------------------------------------------------------
+.about-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--about-gap);
+  align-items: start;
+}
+
+.about-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin: 40px 0;
+
+  dt {
+    font-size: 0.9375rem;
+    color: var(--about-muted);
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font-size: clamp(2.75rem, 4.4vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+
+    span {
+      margin-left: 4px;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--about-muted);
+    }
+  }
+}
+
+.about-dashboard__guide {
+  padding: 40px;
+  border: 1px solid var(--about-line);
+  border-radius: var(--about-radius-outer);
+  background-color: var(--about-surface);
+}
+
+.about-dashboard__subtitle {
+  font-size: 1.125rem;
+  margin-bottom: 16px;
+
+  &:not(:first-child) {
+    margin-top: 40px;
+  }
+}
+
+.about-kpi__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--about-line);
+
+  dt {
+    font-size: 0.9375rem;
+    color: var(--about-muted);
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin: 0;
+
+    strong {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    span {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--about-cool);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.about-dashboard__graph {
+  color: var(--about-muted);
+}
+
+// ------------------------------------------------------------
+// 4. Trendly AI
+// ------------------------------------------------------------
+.about-trendly {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--about-gap);
+  align-items: center;
+}
+
+.about-trendly__shot .trendly-sample {
+  height: auto;
+  padding: 8px 24px;
+  border: 1px solid var(--about-line);
+  border-radius: var(--about-radius-outer);
+  background-color: var(--about-surface);
+  // 표시용 샘플이므로 hover·클릭 반응 차단
+  pointer-events: none;
+
+  .chat-area {
+    height: auto;
+    overflow: visible;
+    padding: 16px 0;
+  }
+}
+
+.about-trendly__steps {
+  display: grid;
+  gap: 16px;
+  margin: 32px 0 24px;
+
+  li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+}
+
+.about-trendly__num {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--about-cool);
+}
+
+.about-trendly .about-note {
+  margin-bottom: 24px;
+}
+
+// ------------------------------------------------------------
+// 5. 트렌드 쇼핑
+// ------------------------------------------------------------
+.about-shop__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 40px;
+  margin-bottom: var(--about-gap);
+}
+
+.about-shop__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--about-gap);
+  border-top: 1px solid var(--about-line);
+}
+
+.about-shop__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding-top: 32px;
+}
+
+.about-shop__icon {
+  flex: none;
+  font-size: 1.75rem;
+  color: var(--about-cool);
+}
+
+.about-shop__title {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.about-shop__desc {
+  margin-top: 8px;
+  color: var(--about-muted);
+}
+
+// ------------------------------------------------------------
+// 6. 마무리
+// ------------------------------------------------------------
+.about-closing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: 64px 0 40px;
+  border-top: 1px solid var(--about-line);
+}
+
+.about-closing__title {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.3;
+}
+
+// ------------------------------------------------------------
+// Motion
+// ------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  .about-btn,
+  .about-link,
+  .about-hero__video-toggle {
+    transition: none;
+  }
+
+  .about-btn:active {
+    transform: none;
+  }
+}
+
+// ------------------------------------------------------------
+// Responsive
+// ------------------------------------------------------------
+@media screen and (max-width: $breakpoint-tablet) {
+  .about {
+    --about-section-gap: 112px;
+    --about-gap: 32px;
+  }
+
+  .about-hero,
+  .about-dashboard,
+  .about-trendly {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-hero {
+    min-height: 0;
+  }
+
+  .about-hero__shot {
+    justify-self: start;
+  }
+
+  .about-pipeline__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+@media screen and (max-width: $breakpoint-mobile) {
+  .about {
+    --about-section-gap: 88px;
+    --about-gap: 24px;
+    padding-top: 8px;
+  }
+
+  .about-dashboard__guide {
+    padding: 24px;
+  }
+
+  .about-kpi__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .about-shop__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  // Trendly 원본 말풍선 스타일(고정 아이콘 폭·큰 여백)을 소개 페이지 샘플에서만 모바일 보정
+  .about-trendly__shot .trendly-sample {
+    padding: 4px 12px;
+
+    .sample-bot-icon {
+      width: 56px;
+      height: 44px;
+      padding: 4px;
+    }
+
+    .sample-bot-msg,
+    .sample-user-msg {
+      width: calc(100% - 60px);
+      padding: 14px 16px;
+      font-size: 0.9375rem;
+    }
+
+    .sample-user-profile {
+      width: 40px;
+      height: 40px;
+    }
+
+    .sample-question-title {
+      gap: 12px;
+      padding: 14px 16px;
+      font-size: 0.9375rem;
+
+      svg {
+        width: 28px;
+        height: 28px;
+        flex: none;
       }
     }
+
+    .sample-options {
+      gap: 12px;
+    }
+
+    .sample-option {
+      width: calc(50% - 6px);
+      padding: 14px;
+      font-size: 0.9375rem;
+    }
+  }
+
+  .about-actions .about-btn {
+    flex: 1 1 100%;
   }
 }

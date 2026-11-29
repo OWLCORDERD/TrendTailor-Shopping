@@ -22,6 +22,12 @@
   font-style: normal;
 }
 
+// 2026.11.29 가로 넘침 차단 (hidden과 달리 스크롤 컨테이너를 만들지 않아 sticky 헤더에 영향 없음)
+html,
+body {
+  overflow-x: clip;
+}
+
 * {
   margin: 0;
   padding: 0;
