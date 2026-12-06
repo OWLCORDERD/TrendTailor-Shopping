@@ -3,6 +3,10 @@ const path = require("path");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // 2026.12.06: Next.js 16.4.2 → 16.5.0 보안 업그레이드 (agent 업그레이드 채널: security)
+  experimental: {
+    agentUpgrade: "security",
+  },
   // 2026.10.17: .babelrc 제거 후 SWC 컴파일러로 styled-components 변환 처리
   compiler: {
     styledComponents: true,
