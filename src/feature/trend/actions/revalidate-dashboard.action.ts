@@ -22,6 +22,9 @@ export const revalidateDashboard = async () => {
   revalidatePath('/');
   // 2026.11.29 소개 페이지도 같은 집계 수치(키워드·의류 수, KPI)를 표시하므로 함께 갱신
   revalidatePath('/about');
+  // 2026.12.07 트렌드 키워드 목록·상세 페이지도 같은 수집 데이터를 사용하므로 함께 갱신
+  revalidatePath('/trend');
+  revalidatePath('/trend/[slug]', 'page');
 
   return { success: true, message: '메인 대시보드 데이터를 갱신했습니다.' };
 };

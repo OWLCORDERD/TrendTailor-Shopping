@@ -29,7 +29,7 @@ const page = async () => {
 
   const heroChildren: HeroChildren = {
     title: '올해 트렌드 키워드들을 분석해보세요.',
-    desc: `월별마다 자동화된 트랜드 키워드 수집부터 의류 데이터 수집 파이프라인을 통해 최신화된 데이터를 기반으로
+    desc: `월별마다 자동화된 트렌드 키워드 수집부터 의류 데이터 수집 파이프라인을 통해 최신화된 데이터를 기반으로
     상위 순위별로 연관 그래프를 시각화하여 제공합니다. 그래프를 통해 패션 트렌드 현황을 빠르게 분석해보세요!`,
     children: (
       <>
@@ -37,7 +37,7 @@ const page = async () => {
         <KeywordForceGraph />
       </>
     ),
-    href: '/',
+    href: '/trend',
     label: {
       labelTxt: 'TRENDY KEYWORD VECTOR GRAPH',
     },

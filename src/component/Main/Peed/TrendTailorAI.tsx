@@ -105,7 +105,7 @@ const TrendTailorAI = () => {
       <CSS.Intro>
         <h2 className="title">TrendTailor AI</h2>
         <p className="description">
-          Trendly AI는 고객님의 설문조사 및 소통을 통해 원하는 스타일의 트랜드를
+          Trendly AI는 고객님의 설문조사 및 소통을 통해 원하는 스타일의 트렌드를
           컨설팅해드립니다.
         </p>
       </CSS.Intro>
@@ -137,20 +137,12 @@ const TrendTailorAI = () => {
             </div>
             <div className="bubble">
               <span>
-                회원님의 선택 사항을 기반으로 10건의 트랜드 의류를 발견했어요.
+                회원님의 선택 사항을 기반으로 10건의 트렌드 의류를 발견했어요.
                 각 상품마다 추천한 이유와 꿀팁 및 키포인트를 설명해드릴게요.
               </span>
             </div>
           </CSS.AgentBubble>
         </CSS.SampleChat>
-
-        {/* <CSS.SampleResult variants={elementByMotion.sampleResult}>
-          <NextImage
-            src={sampleResult}
-            alt="트랜드 컨설팅 결과 이미지"
-            width={650}
-          />
-        </CSS.SampleResult> */}
       </CSS.Contents>
     </CSS.Container>
   );

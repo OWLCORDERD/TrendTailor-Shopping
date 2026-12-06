@@ -1,3 +1,8 @@
+import {
+  KeywordAggregate,
+  rankKeywords,
+} from '@/feature/trend/jobs/keyword-ranking';
+
 // d3 Force Directed 런타임 데이터 > 노드 배열 데이터
 
 export interface KeywordNode {
@@ -42,13 +47,6 @@ export interface GraphProcessResult {
   meta: GraphProcessMeta;
 }
 
-interface KeywordAggregate {
-  keyword: string;
-  brands: Set<string>;
-  totalReviews: number;
-  count: number;
-}
-
 const SIMILARITY_THRESHOLD = 0.15;
 
 const RANK_TIER_RANGE: Record<
@@ -69,8 +67,8 @@ export class BuildGraphJob {
     options: GraphProcessOptions = {}
   ): GraphProcessResult {
     const rankTier = options.rankTier ?? 'top1-10';
-    const aggregates = this.buildKeywordAggregates(clothesList);
-    const rankedKeywords = this.sortKeywordsByRank(aggregates);
+    // 2026.12.07 순위 산정은 트렌드 키워드 페이지와 공용 모듈(keyword-ranking.ts) 사용
+    const rankedKeywords = rankKeywords(clothesList);
     const availableTiers = this.getAvailableTiers(rankedKeywords.length);
     const safeTier = availableTiers.includes(rankTier)
       ? rankTier
@@ -97,53 +95,6 @@ export class BuildGraphJob {
         linkCount: links.length,
       },
     };
-  }
-
-  private buildKeywordAggregates(
-    clothesList: trendClothes[]
-  ): KeywordAggregate[] {
-    const aggregateMap = new Map<string, KeywordAggregate>();
-
-    clothesList.forEach(item => {
-      const keyword = item.keywordName;
-      if (!keyword || !item.brand) return;
-
-      if (!aggregateMap.has(keyword)) {
-        aggregateMap.set(keyword, {
-          keyword,
-          brands: new Set<string>(),
-          totalReviews: 0,
-          count: 0,
-        });
-      }
-
-      const aggregate = aggregateMap.get(keyword)!;
-      aggregate.brands.add(item.brand.trim().toLowerCase());
-      aggregate.totalReviews += item.reviews || 0;
-      aggregate.count += 1;
-    });
-
-    return Array.from(aggregateMap.values());
-  }
-
-  /** 리뷰 수 우선, 동률이면 의류 수 → 키워드명 순 */
-  private sortKeywordsByRank(aggregates: KeywordAggregate[]) {
-    return [...aggregates]
-      .sort((a, b) => {
-        if (b.totalReviews !== a.totalReviews) {
-          return b.totalReviews - a.totalReviews;
-        }
-
-        if (b.count !== a.count) {
-          return b.count - a.count;
-        }
-
-        return a.keyword.localeCompare(b.keyword, 'ko');
-      })
-      .map((item, index) => ({
-        ...item,
-        rank: index + 1,
-      }));
   }
 
   private getAvailableTiers(totalKeywords: number): GraphRankTier[] {

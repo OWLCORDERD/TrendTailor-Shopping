@@ -43,15 +43,15 @@ const useBreadcurmbSetting = (currentPath: string) => {
       isNavigate: true, // 네비게이션 활성화 여부
       children: [],
     },
-    {
-      id: 3,
-      menuUrl: '/shop',
-      menuName: '쇼핑',
-      menuIcon: FaStore,
-      menuDepth: 1,
-      isNavigate: true, // 네비게이션 활성화 여부
-      children: [],
-    },
+    // {
+    //   id: 3,
+    //   menuUrl: '/shop',
+    //   menuName: '쇼핑',
+    //   menuIcon: FaStore,
+    //   menuDepth: 1,
+    //   isNavigate: true, // 네비게이션 활성화 여부
+    //   children: [],
+    // },
     {
       id: 4,
       menuUrl: '/login',
@@ -73,7 +73,7 @@ const useBreadcurmbSetting = (currentPath: string) => {
     {
       id: 6,
       menuUrl: '/trend',
-      menuName: '트랜드 키워드',
+      menuName: '트렌드 키워드',
       menuIcon: PiTreeStructureLight,
       menuDepth: 1,
       isNavigate: true, // 네비게이션 활성화 여부
