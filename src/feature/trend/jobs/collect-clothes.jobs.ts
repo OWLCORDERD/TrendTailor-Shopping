@@ -5,6 +5,10 @@ import {
   TrendKeywordRepository,
 } from '../repositories/trend.repository';
 import { ClothesService } from '../services/clothes.service';
+import {
+  DEFAULT_COLLECT_ENGINES,
+  ShoppingEngine,
+} from '../services/api/shopping-engine';
 
 // 2026.07.25 트랜드 의류 검색 키워드를 통한 의류 데이터 조회
 export const searchClothesByTrendKeyword = async () => {
@@ -71,6 +75,7 @@ export type CollectStepStatus = 'pending' | 'running' | 'done' | 'empty' | 'fail
 
 export interface CollectStep {
   keyword: string;
+  engine: ShoppingEngine;
   status: CollectStepStatus;
   count: number; // 저장된 의류 수
 }
@@ -79,15 +84,18 @@ export interface CollectStep {
  * 2026.10.25. 관리자 마이홈 > 키워드 단위 의류 수집 파이프라인
  * - Vercel Hobby 플랜 함수 실행 시간 제한으로 cron 일괄 호출 대신 클라이언트에서 키워드별로 나눠 호출
  * - 키워드마다 즉시 저장하므로 중간에 중단·실패해도 완료된 키워드 데이터는 유지
- * - SerpApi 검색은 키워드당 1회 (무료 플랜 월 250회 제한)
+ * - SerpApi 검색은 키워드 · 엔진당 1회 (무료 플랜 월 250회 제한)
+ * 2026.12.14. 검색엔진(google · naver · bing)을 선택해 키워드 × 엔진 단위로 나눠 수집
  */
 export const collectClothesByKeywordSteps = async ({
+  engines = DEFAULT_COLLECT_ENGINES,
   onReady,
   onStep,
   signal,
 }: {
-  onReady?: (steps: CollectStep[]) => void; // 수집 대상 키워드 목록 확정 시 호출
-  onStep?: (index: number, step: CollectStep) => void; // 키워드별 상태 변경 시 호출
+  engines?: ShoppingEngine[]; // 수집할 검색엔진 (기본: 구글)
+  onReady?: (steps: CollectStep[]) => void; // 수집 대상 키워드 · 엔진 목록 확정 시 호출
+  onStep?: (index: number, step: CollectStep) => void; // 단계별 상태 변경 시 호출
   signal?: AbortSignal; // 관리자 중단 요청
 }) => {
   const clothesService = new ClothesService();
@@ -98,25 +106,33 @@ export const collectClothesByKeywordSteps = async ({
     return { success: false, aborted: false, saved: 0, message: '트랜드 키워드 데이터가 없습니다.' };
   }
 
+  if (engines.length === 0) {
+    return { success: false, aborted: false, saved: 0, message: '수집할 검색엔진을 하나 이상 선택해 주세요.' };
+  }
+
+  // 키워드 순서대로 엔진을 묶어 실행 (중단 시 키워드 단위로 엔진 결과가 함께 남도록)
+  const tasks = allTrendKeywords.flatMap(keyword => engines.map(engine => ({ keyword, engine })));
+
   onReady?.(
-    allTrendKeywords.map(keyword => ({ keyword: keyword.name, status: 'pending', count: 0 }))
+    tasks.map(({ keyword, engine }) => ({ keyword: keyword.name, engine, status: 'pending', count: 0 }))
   );
 
   let saved = 0;
   let failed = 0;
 
-  for (const [index, trendKeyword] of allTrendKeywords.entries()) {
+  for (const [index, { keyword: trendKeyword, engine }] of tasks.entries()) {
     if (signal?.aborted) {
       return { success: false, aborted: true, saved, message: `관리자 요청으로 중단되었습니다. (${saved}건 저장)` };
     }
 
-    onStep?.(index, { keyword: trendKeyword.name, status: 'running', count: 0 });
+    const base = { keyword: trendKeyword.name, engine };
+    onStep?.(index, { ...base, status: 'running', count: 0 });
 
     // collectClothesForKeyword는 요청 실패도 빈 배열로 반환하므로 empty로 표기
-    const clothes = await clothesService.collectClothesForKeyword(trendKeyword);
+    const clothes = await clothesService.collectClothesForKeyword(trendKeyword, engine);
 
     if (clothes.length === 0) {
-      onStep?.(index, { keyword: trendKeyword.name, status: 'empty', count: 0 });
+      onStep?.(index, { ...base, status: 'empty', count: 0 });
       continue;
     }
 
@@ -124,12 +140,12 @@ export const collectClothesByKeywordSteps = async ({
 
     if (!result.success) {
       failed += 1;
-      onStep?.(index, { keyword: trendKeyword.name, status: 'failed', count: 0 });
+      onStep?.(index, { ...base, status: 'failed', count: 0 });
       continue;
     }
 
     saved += result.created;
-    onStep?.(index, { keyword: trendKeyword.name, status: 'done', count: result.created });
+    onStep?.(index, { ...base, status: 'done', count: result.created });
   }
 
   return {
@@ -139,7 +155,7 @@ export const collectClothesByKeywordSteps = async ({
     message:
       failed === 0
         ? `트랜드 키워드 의류 데이터 ${saved}건 수집 완료`
-        : `${failed}개 키워드 저장 실패 (${saved}건 저장)`,
+        : `${failed}개 단계 저장 실패 (${saved}건 저장)`,
   };
 };
 

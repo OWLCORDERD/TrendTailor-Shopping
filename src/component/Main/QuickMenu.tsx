@@ -21,11 +21,6 @@ const QuickMenu = () => {
       link: '/notice',
       iconType: 'icon',
     },
-    {
-      title: '쇼핑',
-      link: '/shop',
-      iconType: 'icon',
-    },
   ];
 
   // 챗봇 모달 활성화 여부 체크

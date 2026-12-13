@@ -31,25 +31,28 @@ const AboutDashboard = ({ headerStats, kpiCards }: AboutDashboardProps) => {
   const updatedLabel = formatKstDate(headerStats.latestUpdatedAt);
 
   return (
-    <section className='about-dashboard' aria-labelledby='about-dashboard-title'>
-      <div className='about-dashboard__intro'>
-        <h2 id='about-dashboard-title' className='about-head__title'>
-          대시보드 한 화면에 담긴 것
+    <section
+      className="about-dashboard"
+      aria-labelledby="about-dashboard-title"
+    >
+      <div className="about-dashboard__intro">
+        <h2 id="about-dashboard-title" className="about-head__title">
+          대시보드로 한눈에 담긴 트랜드 정보
         </h2>
-        <p className='about-head__desc'>
+        <p className="about-head__desc">
           지금 대시보드가 분석하고 있는 데이터입니다.
           {updatedLabel && ` 마지막 수집은 ${updatedLabel}입니다.`}
         </p>
 
-        <dl className='about-figures'>
-          <div className='about-figures__item'>
+        <dl className="about-figures">
+          <div className="about-figures__item">
             <dt>분석된 키워드</dt>
             <dd>
               {formatCount(headerStats.keywordCount)}
               <span>개</span>
             </dd>
           </div>
-          <div className='about-figures__item'>
+          <div className="about-figures__item">
             <dt>수집된 의류</dt>
             <dd>
               {formatCount(headerStats.itemCount)}
@@ -58,16 +61,16 @@ const AboutDashboard = ({ headerStats, kpiCards }: AboutDashboardProps) => {
           </div>
         </dl>
 
-        <Link href='/' className='about-link'>
+        <Link href="/" className="about-link">
           대시보드에서 직접 보기
         </Link>
       </div>
 
-      <div className='about-dashboard__guide'>
-        <h3 className='about-dashboard__subtitle'>요약 카드</h3>
-        <dl className='about-kpi'>
+      <div className="about-dashboard__guide">
+        <h3 className="about-dashboard__subtitle">요약 카드</h3>
+        <dl className="about-kpi">
           {kpiCards.map(card => (
-            <div key={card.type} className='about-kpi__row'>
+            <div key={card.type} className="about-kpi__row">
               <dt>{card.label}</dt>
               <dd>
                 <strong>{card.title}</strong>
@@ -77,11 +80,11 @@ const AboutDashboard = ({ headerStats, kpiCards }: AboutDashboardProps) => {
           ))}
         </dl>
 
-        <h3 className='about-dashboard__subtitle'>키워드 연관 그래프</h3>
-        <p className='about-dashboard__graph'>
+        <h3 className="about-dashboard__subtitle">키워드 연관 그래프</h3>
+        <p className="about-dashboard__graph">
           리뷰 수가 많은 키워드일수록 원이 커지고, 같은 브랜드를 많이 공유하는
-          키워드끼리 선으로 이어집니다. 상위 1위부터 10위, 11위부터
-          20위 구간을 바꿔 볼 수 있습니다.
+          키워드끼리 선으로 이어집니다. 상위 1위부터 10위, 11위부터 20위 구간을
+          바꿔 볼 수 있습니다.
         </p>
       </div>
     </section>

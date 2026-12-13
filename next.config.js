@@ -63,6 +63,15 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "serpapi.com",
+      },
+      // 2026.12.14 Bing Shopping 썸네일 (SerpApi 응답 thumbnails). 엔진 비교 후 실제 호스트 재확인 필요
+      {
+        protocol: "https",
+        hostname: "th.bing.com",
+      },
+      {
+        protocol: "https",
+        hostname: "*.mm.bing.net",
       }
     ],
 

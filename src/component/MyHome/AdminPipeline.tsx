@@ -16,6 +16,13 @@ import {
   TrendKeywordRepository,
 } from '@/feature/trend/repositories/trend.repository';
 import { revalidateDashboard } from '@/feature/trend/actions/revalidate-dashboard.action';
+import {
+  DEFAULT_COLLECT_ENGINES,
+  ENGINE_LABEL,
+  SHOPPING_ENGINES,
+  ShoppingEngine,
+} from '@/feature/trend/services/api/shopping-engine';
+import EngineCompare from './EngineCompare';
 import { formatDate, revealGroup, revealItem, revealViewport } from './reveal';
 
 type runningType = 'idle' | 'keyword' | 'clothes';
@@ -53,6 +60,7 @@ const AdminPipeline = () => {
   });
   const [running, setRunning] = useState<runningType>('idle');
   const [steps, setSteps] = useState<CollectStep[]>([]);
+  const [engines, setEngines] = useState<ShoppingEngine[]>(DEFAULT_COLLECT_ENGINES);
   const [logs, setLogs] = useState<{ time: string; text: string; tone: logTone }[]>([]);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -131,10 +139,11 @@ const AdminPipeline = () => {
 
     setRunning('clothes');
     setSteps([]);
-    pushLog('키워드별 의류 수집 시작 (SerpApi)', 'running');
+    pushLog(`키워드별 의류 수집 시작 (SerpApi · ${engines.map(engine => ENGINE_LABEL[engine]).join(', ')})`, 'running');
 
     try {
       const result = await collectClothesByKeywordSteps({
+        engines,
         onReady: setSteps,
         onStep: (index, step) =>
           setSteps(prev => prev.map((item, idx) => (idx === index ? step : item))),
@@ -159,6 +168,18 @@ const AdminPipeline = () => {
     setRunning('idle');
   };
 
+  // 수집 엔진 선택 (선택 순서와 무관하게 SHOPPING_ENGINES 순서 유지)
+  const toggleEngine = (engine: ShoppingEngine) => {
+    setEngines(prev =>
+      prev.includes(engine)
+        ? prev.filter(item => item !== engine)
+        : SHOPPING_ENGINES.filter(item => item === engine || prev.includes(item))
+    );
+  };
+
+  // 1회 수집 시 SerpApi 검색 횟수 = 키워드 수 × 선택한 엔진 수
+  const searchCost = meta.keywordCount * engines.length;
+
   const runAll = async () => {
     const keywordSuccess = await runKeywords();
     if (keywordSuccess) await runClothes();
@@ -174,12 +195,12 @@ const AdminPipeline = () => {
       },
       clothes: {
         title: '키워드별 의류 수집',
-        content: `저장된 키워드 ${meta.keywordCount}개로 SerpApi 검색을 ${meta.keywordCount}회 실행합니다. (무료 플랜 월 ${SERPAPI_MONTHLY_LIMIT}회) 진행하시겠습니까?`,
+        content: `저장된 키워드 ${meta.keywordCount}개 × 검색엔진 ${engines.length}개로 SerpApi 검색을 ${searchCost}회 실행합니다. (무료 플랜 월 ${SERPAPI_MONTHLY_LIMIT}회) 진행하시겠습니까?`,
         run: runClothes,
       },
       all: {
         title: '월별 데이터 전체 수집',
-        content: '키워드 생성 후 이어서 키워드별 의류 수집을 실행합니다. 완료될 때까지 페이지를 닫지 마세요. 진행하시겠습니까?',
+        content: `키워드 생성 후 이어서 키워드별 의류 수집을 실행합니다. (검색엔진 ${engines.length}개 · 키워드당 검색 ${engines.length}회) 완료될 때까지 페이지를 닫지 마세요. 진행하시겠습니까?`,
         run: runAll,
       },
     }[target];
@@ -197,6 +218,7 @@ const AdminPipeline = () => {
   const finished = steps.filter(step => step.status !== 'pending' && step.status !== 'running').length;
   const progress = steps.length > 0 ? finished / steps.length : 0;
   const isBusy = running !== 'idle';
+  const multiEngine = new Set(steps.map(step => step.engine)).size > 1;
 
   return (
     <CSS.Admin id='admin' aria-labelledby='admin-title'>
@@ -236,7 +258,7 @@ const AdminPipeline = () => {
             <div>
               <dt>1회 수집 시 SerpApi 사용</dt>
               <dd>
-                {meta.keywordCount} / {SERPAPI_MONTHLY_LIMIT}회
+                {searchCost} / {SERPAPI_MONTHLY_LIMIT}회
               </dd>
             </div>
           </dl>
@@ -256,11 +278,25 @@ const AdminPipeline = () => {
 
           <div className='admin-step'>
             <h3>키워드별 의류 수집</h3>
-            <p>저장된 키워드별 검색 쿼리 및 payload 자동 구성하여 Google Shopping 검색 엔진 스크래핑 서비스 API를 통해 검색해 의류 데이터별로 검색 키워드 메타데이터를 포함하여 정해진 스키마 구조로 저장합니다.</p>
+            <p>저장된 키워드마다 선택한 검색엔진별로 SerpApi 검색을 한 번씩 실행합니다. 엔진마다 다른 응답 필드를 공통 스키마로 바꾼 뒤, 키워드와 수집 엔진 정보를 붙여 저장합니다.</p>
+            <fieldset className='engine-select'>
+              <legend>수집 검색엔진</legend>
+              {SHOPPING_ENGINES.map(engine => (
+                <label key={engine}>
+                  <input
+                    type='checkbox'
+                    checked={engines.includes(engine)}
+                    disabled={isBusy}
+                    onChange={() => toggleEngine(engine)}
+                  />
+                  <span>{ENGINE_LABEL[engine]}</span>
+                </label>
+              ))}
+            </fieldset>
             <button
               type='button'
               className='admin-button is-secondary'
-              disabled={isBusy || meta.keywordCount === 0}
+              disabled={isBusy || meta.keywordCount === 0 || engines.length === 0}
               onClick={() => confirmRun('clothes')}
             >
               {running === 'clothes' ? '수집 중...' : '의류만 수집'}
@@ -268,12 +304,17 @@ const AdminPipeline = () => {
           </div>
 
           <div className='admin-actions'>
-            <button type='button' className='admin-button' disabled={isBusy} onClick={() => confirmRun('all')}>
+            <button
+              type='button'
+              className='admin-button'
+              disabled={isBusy || engines.length === 0}
+              onClick={() => confirmRun('all')}
+            >
               전체 수집 실행
             </button>
             {running === 'clothes' && (
               <button type='button' className='admin-button is-stop' onClick={() => abortRef.current?.abort()}>
-                다음 키워드부터 중단
+                다음 단계부터 중단
               </button>
             )}
           </div>
@@ -283,7 +324,7 @@ const AdminPipeline = () => {
               <div className='admin-progress__head'>
                 <span>의류 수집 진행</span>
                 <span>
-                  {finished} / {steps.length} 키워드
+                  {finished} / {steps.length} 단계
                 </span>
               </div>
               <div
@@ -302,8 +343,11 @@ const AdminPipeline = () => {
               </div>
               <ul className='keyword-queue'>
                 {steps.map(step => (
-                  <li key={step.keyword}>
-                    <span>{step.keyword}</span>
+                  <li key={`${step.keyword}-${step.engine}`}>
+                    <span>
+                      {step.keyword}
+                      {multiEngine && <small> · {ENGINE_LABEL[step.engine]}</small>}
+                    </span>
                     <span className='queue-status' data-status={step.status}>
                       {step.status === 'done' ? `${step.count}벌` : STATUS_LABEL[step.status]}
                     </span>
@@ -312,6 +356,8 @@ const AdminPipeline = () => {
               </ul>
             </div>
           )}
+
+          <EngineCompare disabled={isBusy} />
 
           {logs.length > 0 && (
             <ol className='admin-log' aria-live='polite' aria-label='실행 기록'>

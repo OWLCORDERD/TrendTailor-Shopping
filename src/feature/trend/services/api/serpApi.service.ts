@@ -1,29 +1,35 @@
-// services/api/serpapi.service.ts
-import { getJson } from 'serpapi';
+// services/api/serpApi.service.ts
+import {
+  buildShoppingQuery,
+  EngineResponseMeta,
+  NormalizedShoppingItem,
+  ShoppingEngine,
+} from './shopping-engine';
 
 export interface TrendKeywordItem {
-  name: string;      // 예: "블록코어"
+  name: string; // 예: "블록코어"
   aliases: string[]; // 예: ["Blockcore", "Sportism"]
   // ... 기타 필드
 }
 
-export interface SerpApiShoppingItem {
-  productId: string;
-  title: string;
-  link: string;
-  image: string;
-  price: number;
-  brand: string;
-  subCategory: 'tops' | 'bottoms' | 'shoes';
+export type ClothesSubCategory = 'tops' | 'bottoms' | 'shoes';
+
+export interface ShoppingSearchResult {
+  success: boolean;
+  engine: ShoppingEngine;
+  query: string;
+  clothesData: (NormalizedShoppingItem & { subCategory: ClothesSubCategory })[];
+  meta: EngineResponseMeta | null;
+  message?: string;
 }
 
 export default class SerpApiService {
   /**
-  * 영문 및 한글 상품명 대응 카테고리(tops, bottoms, shoes) 자동 분류
-  */
-  private classifySubCategory(title: string): 'tops' | 'bottoms' | 'shoes' {
+   * 영문 및 한글 상품명 대응 카테고리(tops, bottoms, shoes) 자동 분류
+   */
+  private classifySubCategory(title: string): ClothesSubCategory {
     const t = title.toLowerCase();
-  
+
     // 신발 (Shoes)
     if (/(shoes|sneakers|boots|loafers|sandals|mules|slides|신발|운동화|스니커즈|부츠|로퍼)/.test(t)) {
       return 'shoes';
@@ -35,60 +41,58 @@ export default class SerpApiService {
     // 기본값: 상의 (Tops - jacket, shirt, hoodie, tee, coat 등)
     return 'tops';
   }
+
   /**
-   * 키워드별 영문 alias를 우선 활용한 SerpApi Google Shopping 수집
+   * 검색어를 그대로 지정해 엔진 1개 조회 (관리자 엔진 비교 도구용)
+   * 응답은 서버 라우트에서 공통 스키마로 정규화되어 온다.
    */
-  async searchShopping(keyword: TrendKeywordItem) {
-    // 1. 영문 Alias 우선 선택 (없을 경우 한글 name 사용)
-    const englishAlias = keyword.aliases?.find((a) => /^[A-Za-z0-9\s-]+$/.test(a));
-    const searchQuery = englishAlias ? `${englishAlias} fashion` : `${keyword.name} 패션`;
-
+  async searchByQuery(query: string, engine: ShoppingEngine): Promise<ShoppingSearchResult> {
     try {
-      const getJsonResponse = await fetch(`/api/serpApi?q=${encodeURIComponent(searchQuery)}`);
+      const params = new URLSearchParams({ q: query, engine });
+      const response = await fetch(`/api/serpApi?${params.toString()}`);
+      const data = await response.json();
 
-      const data = await getJsonResponse.json();
-
-      if (data.success) {
-        const results = data.clothesData || [];
-
-        if (results.length === 0) {
-          return {
-            success: false,
-            clothesData: [],
-          };
-        }
-  
-        const formattedItems = results.map((item: any, index: number) => {
-          const title = item.title || '';
-          
-          // 영문/한글 혼용 타이틀 대응 서브 카테고리 분류
-          const subCategory = this.classifySubCategory(title);
-
-          return {
-            title,
-            product_id: item.product_id || `serp_${Date.now()}_${index}`,
-            product_link: item.product_link,
-            thumbnail: item.thumbnail,
-            price: item.extracted_price ?? 0,
-            source: item.source || 'Global Fashion',
-            source_icon: item.source_icon,
-            rating: item.rating || 0,
-            reviews: item.reviews || 0,
-            subCategory,
-          } as unknown as SerpApiClothes;
-        });
-
+      if (!data.success) {
         return {
-          success: true,
-          clothesData: formattedItems,
+          success: false,
+          engine,
+          query,
+          clothesData: [],
+          meta: null,
+          message: data.message,
         };
       }
+
+      const items: NormalizedShoppingItem[] = data.clothesData ?? [];
+
+      return {
+        success: true,
+        engine,
+        query,
+        clothesData: items.map(item => ({
+          ...item,
+          subCategory: this.classifySubCategory(item.title),
+        })),
+        meta: data.meta ?? null,
+      };
     } catch (err) {
-      console.error(`검색 요청 중 오류 발생 [${keyword.name}]: ${err}`);
+      console.error(`검색 요청 중 오류 발생 [${engine}] ${query}: ${err}`);
       return {
         success: false,
+        engine,
+        query,
         clothesData: [],
+        meta: null,
+        message: String(err),
       };
     }
+  }
+
+  /**
+   * 트렌드 키워드 1개를 엔진 1개로 검색 (키워드 · 엔진당 SerpApi 검색 1회)
+   * 검색어 언어는 엔진별 설정을 따른다. (buildShoppingQuery)
+   */
+  async searchShopping(keyword: TrendKeywordItem, engine: ShoppingEngine = 'google') {
+    return this.searchByQuery(buildShoppingQuery(keyword, engine), engine);
   }
 }

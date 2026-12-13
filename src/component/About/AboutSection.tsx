@@ -5,6 +5,7 @@ import AboutPipeline from './AboutPipeline';
 import AboutDashboard from './AboutDashboard';
 import AboutTrendly from './AboutTrendly';
 import AboutShop from './AboutShop';
+import AboutMethod from './AboutMethod';
 
 interface AboutSectionProps {
   headerStats: DashboardHeaderStats;
@@ -20,7 +21,8 @@ const AboutSection = ({ headerStats, kpiCards }: AboutSectionProps) => {
       <AboutPipeline />
       <AboutDashboard headerStats={headerStats} kpiCards={kpiCards} />
       <AboutTrendly />
-      <AboutShop />
+      {/* 2026.12.13 수집 방법 · AI 사용 범위 · 제작자 고지 (/about#method) */}
+      <AboutMethod />
     </div>
   );
 };

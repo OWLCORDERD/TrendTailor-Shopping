@@ -842,6 +842,165 @@ MyHome.Admin = styled.section`
     }
   }
 
+  /* 2026.12.14 수집 검색엔진 선택 (의류 수집 · 엔진 비교 공통) */
+  .engine-select {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border: none;
+
+    legend {
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: var(--bg-card);
+      font-size: 14px;
+      cursor: pointer;
+
+      &:has(input:checked) {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      &:has(input:disabled) {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      &:has(input:focus-visible) {
+        outline: 2px solid var(--accent-hover);
+        outline-offset: 2px;
+      }
+    }
+
+    input {
+      accent-color: var(--accent);
+    }
+  }
+
+  .keyword-queue small {
+    color: var(--text-dim);
+    font-size: 12px;
+  }
+
+  /* 2026.12.14 검색엔진 응답 비교 (TT-SVC-1) */
+  .engine-compare {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+    background: var(--bg-elev);
+    border-radius: var(--r-md);
+
+    h3 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    > p {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    &__form {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      input {
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--bg-card);
+        background: var(--bg-card);
+        font-size: 15px;
+        color: inherit;
+
+        &:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 1px;
+        }
+      }
+    }
+
+    &__status {
+      min-height: 1.5em;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    &__table-wrap {
+      overflow-x: auto;
+    }
+
+    &__table {
+      width: 100%;
+      min-width: 960px;
+      border-collapse: collapse;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+
+      th,
+      td {
+        padding: 10px 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--bg-card);
+        white-space: nowrap;
+      }
+
+      th {
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      td:last-child {
+        white-space: normal;
+        min-width: 200px;
+        color: var(--text-muted);
+      }
+
+      tr[data-status='failed'] td {
+        color: var(--hot);
+      }
+    }
+
+    &__keys {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+
+      dt {
+        font-weight: 700;
+      }
+
+      dd {
+        margin-top: 4px;
+        color: var(--text-muted);
+        line-height: 1.6;
+        word-break: break-all;
+      }
+    }
+  }
+
   .admin-log {
     grid-column: 1 / -1;
 
@@ -876,8 +1035,13 @@ MyHome.Admin = styled.section`
     }
 
     .admin-step,
-    .admin-progress {
+    .admin-progress,
+    .engine-compare {
       padding: 20px;
+    }
+
+    .engine-compare__form {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .admin-meta dd {

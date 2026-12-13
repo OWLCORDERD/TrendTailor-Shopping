@@ -127,6 +127,7 @@ declare global {
     brandIcon: string; // 브랜드 아이콘 경로
     category: string; // 검색 카테고리 (상의/하의/신발)
     keywordName: string; // 검색 트랜드 키워드명
+    engine?: 'google' | 'naver' | 'bing'; // 수집 검색엔진 (2026.12.14 이전 문서는 없음 = google)
     rating: number; // 공식 평점 (인기 순 필터링에 활용)
     reviews: number; // 공식 리뷰 수 (인기 순 필터링에 활용)
     createdAt: string; // 생성 일시

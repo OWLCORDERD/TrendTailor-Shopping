@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import React from "react";
-import { Banner as CSS } from "styles";
-import Image from "next/image";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
-import "styles/swiper/swiper.css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
+import React from 'react';
+import { Banner as CSS } from 'styles';
+import Image from 'next/image';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
+import { Autoplay, Pagination, Navigation } from 'swiper/modules';
+import 'styles/swiper/swiper.css';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
 
 export interface slideType {
   id: number;
@@ -26,10 +26,10 @@ const Banner = ({ slideDB }: MainBoardPropsType) => {
     <CSS.Container>
       <CSS.slideWrap>
         <Swiper
-          slidesPerView={"auto"}
+          slidesPerView={'auto'}
           navigation={{
-            nextEl: ".slide-next",
-            prevEl: ".slide-prev",
+            nextEl: '.slide-next',
+            prevEl: '.slide-prev',
           }}
           pagination={{ clickable: true }}
           autoplay={{ delay: 3500, disableOnInteraction: false }}
@@ -38,9 +38,9 @@ const Banner = ({ slideDB }: MainBoardPropsType) => {
           centeredSlides={true}
           loop={true}
         >
-          {slideDB?.map((slide) => {
+          {slideDB?.map((slide, i) => {
             return (
-              <SwiperSlide key={slide.id}>
+              <SwiperSlide key={i}>
                 <CSS.slideItem>
                   <CSS.slideImg>
                     <Image
@@ -51,7 +51,7 @@ const Banner = ({ slideDB }: MainBoardPropsType) => {
                     />
                   </CSS.slideImg>
 
-                  <CSS.slideInfo key={slide.id}>
+                  <CSS.slideInfo key={i}>
                     <CSS.titleBox>
                       <CSS.infoTitle>{slide.title}</CSS.infoTitle>
                     </CSS.titleBox>
@@ -65,12 +65,12 @@ const Banner = ({ slideDB }: MainBoardPropsType) => {
             );
           })}
           <CSS.slideControl>
-            <CSS.prevButton className='slide-prev'>
-              <IoIosArrowBack color='#fff' fontSize={50} />
+            <CSS.prevButton className="slide-prev">
+              <IoIosArrowBack color="#fff" fontSize={50} />
             </CSS.prevButton>
 
-            <CSS.nextButton className='slide-next'>
-              <IoIosArrowForward color='#fff' fontSize={50} />
+            <CSS.nextButton className="slide-next">
+              <IoIosArrowForward color="#fff" fontSize={50} />
             </CSS.nextButton>
           </CSS.slideControl>
         </Swiper>

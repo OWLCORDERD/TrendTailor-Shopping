@@ -1,5 +1,6 @@
 import { searchKeywordType } from '../repositories/trend.repository';
 import SerpApiService from './api/serpApi.service';
+import { ShoppingEngine } from './api/shopping-engine';
 
 export class ClothesService {
   /**
@@ -33,49 +34,47 @@ export class ClothesService {
   // }
 
   /**
-   * 단일 트렌드 키워드에 대한 의류 데이터 수집
-   * - 서버 잡에서 실행되므로 내부 /api/searchClothes 재호출 없이 네이버 API 직접 호출
+   * 단일 트렌드 키워드 · 단일 검색엔진에 대한 의류 데이터 수집
+   * - 2026.12.14. 엔진(google · naver · bing)을 나눠 호출하도록 변경
+   * - 엔진별 응답은 /api/serpApi에서 공통 스키마로 정규화되어 오므로 여기서는 DB 스키마로만 변환
    */
-  async collectClothesForKeyword(keyword: searchKeywordType) {
+  async collectClothesForKeyword(keyword: searchKeywordType, engine: ShoppingEngine = 'google') {
     try {
       const serpApi = new SerpApiService();
-      const result = await serpApi.searchShopping(keyword);
+      const result = await serpApi.searchShopping(keyword, engine);
 
-      if (!result || !result.success) {
-        console.error(`검색 요청 실패 [${keyword.name}]`);
+      if (!result.success) {
+        console.error(`검색 요청 실패 [${engine}] [${keyword.name}] ${result.message ?? ''}`);
         return [];
       }
 
       // 정상 응답이지만 조회된 의류 데이터가 없는 경우 빈배열 반환 후 종료
       if (result.clothesData.length === 0) {
-        console.error(`검색 결과가 없습니다. [${keyword.name}]`);
+        console.error(`검색 결과가 없습니다. [${engine}] [${keyword.name}]`);
         return [];
       }
 
       // 조회된 의류 데이터 스키마 > DB 저장 스키마 형태로 포맷팅하여 반환
-      const formattedItems: trendClothes[] = result.clothesData.map(
-        (item: any) => {
-          return {
-            title: item.title,
-            productId: item.product_id,
-            link: item.product_link,
-            thumbnail: item.thumbnail,
-            price: item.price || 0,
-            brand: item.source,
-            brandIcon: item.source_icon,
-            category: item.subCategory,
-            keywordName: keyword.name,
-            rating: item.rating || 0,
-            reviews: item.reviews || 0,
-            createdAt: '',
-            updatedAt: '',
-          };
-        }
-      );
+      const formattedItems: trendClothes[] = result.clothesData.map(item => ({
+        title: item.title,
+        productId: item.productId,
+        link: item.link,
+        thumbnail: item.thumbnail,
+        price: item.price || 0,
+        brand: item.seller || 'Global Fashion',
+        brandIcon: item.sellerIcon,
+        category: item.subCategory,
+        keywordName: keyword.name,
+        engine: item.engine,
+        rating: item.rating || 0,
+        reviews: item.reviews || 0,
+        createdAt: '',
+        updatedAt: '',
+      }));
 
       return formattedItems;
     } catch (err) {
-      console.error(`검색 요청 중 오류 발생 [${keyword.name}]: ${err}`);
+      console.error(`검색 요청 중 오류 발생 [${engine}] [${keyword.name}]: ${err}`);
       return [];
     }
   }

@@ -630,3 +630,114 @@
     flex: 1 1 100%;
   }
 }
+
+// ------------------------------------------------------------
+// 6. 데이터와 AI 사용 안내 (2026.12.13 수집 방법 · AI 고지 · 제작자)
+// ------------------------------------------------------------
+.about-method {
+  scroll-margin-top: 96px;
+}
+
+.about-method__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--about-gap);
+  border-top: 1px solid var(--about-line);
+}
+
+.about-method__block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding-top: 32px;
+}
+
+.about-method__title {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.about-method__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+
+  dt {
+    font-weight: 500;
+    color: var(--about-text);
+  }
+
+  dd {
+    margin: 4px 0 0;
+    color: var(--about-muted);
+  }
+}
+
+.about-method__criteria {
+  margin: 0 0 4px;
+  padding-left: 1.25rem;
+  list-style: decimal;
+
+  & > li {
+    list-style: disc;
+  }
+}
+
+.about-method__table-wrap {
+  overflow-x: auto;
+}
+
+.about-method__table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+
+  th,
+  td {
+    padding: 12px 12px 12px 0;
+    border-bottom: 1px solid var(--about-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--about-muted);
+  }
+
+  tbody th {
+    width: 32%;
+    font-weight: 500;
+    color: var(--about-text);
+  }
+
+  td {
+    color: var(--about-muted);
+  }
+}
+
+.about-method__maker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: var(--about-measure);
+  margin-top: var(--about-gap);
+  padding-top: 32px;
+  border-top: 1px solid var(--about-line);
+
+  p {
+    color: var(--about-muted);
+  }
+}
+
+@media screen and (max-width: $breakpoint-tablet) {
+  .about-method__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
