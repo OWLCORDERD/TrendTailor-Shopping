@@ -12,6 +12,7 @@ $font-raleway: 'Raleway', sans-serif;
 $font-noto: 'Noto Sans KR', sans-serif;
 $font-pacifico: 'Pacifico', cursive;
 $font-jamsil: 'TheJamsil', sans-serif;
+$font-serif: 'Noto Serif KR', serif;
 
 // Legacy aliases (기존 SCSS 호환)
 $Raleway-font: $font-raleway;
@@ -63,6 +64,15 @@ $color-white: #ffffff;
 $color-black: #000000;
 $color-disabled-bg: #d5d5d5;
 $color-disabled-txt: #303030;
+
+// 매거진 테마 (2026.12.22 메인 페이지 시범 적용). 잉크색은 $color-main을 그대로 사용
+$color-paper: #f6f3ec;
+$color-paper-raised: #fdfbf6;
+$color-paper-line: #d9d4c7;
+$color-ink-muted: #5b6075;
+$color-cobalt: #2f4be0;
+$color-cobalt-hover: #2039bd;
+$color-red: #c4203f;
 
 $colors: (
   main: $color-main,

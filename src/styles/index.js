@@ -13,6 +13,7 @@ import { ResponseMenu } from "./ResponseMenu";
 import { TrendConsultant } from "./Peed/TrendConsultant";
 import { TrendTailorAI } from "./Peed/TrendTailorAI";
 import { Dashboard } from "./Dashboard";
+import { KeywordMagazine } from "./Dashboard/KeywordMagazine";
 import { MyHome } from "./MyHome";
 
 export {
@@ -31,5 +32,6 @@ export {
   MainBanner,
   TrendTailorAI,
   Dashboard,
+  KeywordMagazine,
   MyHome,
 };

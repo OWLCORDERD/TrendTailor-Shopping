@@ -1,0 +1,34 @@
+// 2026.12.22 매거진 테마 (메인 페이지 시범 적용)
+// 전역 변수를 래퍼 안에서만 덮어써 챗봇 모달·퀵메뉴·다른 페이지는 기존 네이비 테마 유지
+@use 'tokens' as *;
+
+body:has(.magazine-home) {
+  background: $color-paper;
+
+  header {
+    background: var(--colorMain);
+  }
+}
+
+.magazine-home {
+  --bg-elev: #{$color-paper};
+  --bg-card: #{$color-paper-raised};
+  --border: #{$color-paper-line};
+  --text: #{$color-main};
+  --text-muted: #{$color-ink-muted};
+  --text-dim: #{$color-ink-muted};
+  --accent: #{$color-cobalt};
+  --accent-hover: #{$color-cobalt-hover};
+  --accent-soft: #{rgba($color-cobalt, 0.1)};
+  --cool: #{$color-cobalt};
+  --hot: #{$color-red};
+  --font-serif: #{$font-serif};
+
+  color: var(--text);
+  font-family: $font-noto;
+
+  button,
+  select {
+    font-family: inherit;
+  }
+}

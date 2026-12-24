@@ -23,10 +23,6 @@ const SystemLabel = ({
     max-width: 280px;
     align-items: center;
     gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
     font-size: 12px;
     color: var(--text-muted);
 

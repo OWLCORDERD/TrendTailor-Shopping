@@ -4,6 +4,9 @@ import { createContext } from 'react';
 import type { DashboardData } from '@/feature/trend/services/dashboard.service';
 
 const EMPTY_DASHBOARD: DashboardData = {
+  cover: null,
+  magazineItems: {},
+  consulting: null,
   kpiCards: [],
   headerStats: { keywordCount: 0, itemCount: 0, latestUpdatedAt: null },
   graphTiers: {},

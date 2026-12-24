@@ -1,16 +1,18 @@
 'use client';
 
 import React, { useContext, useMemo } from 'react';
+import Image from 'next/image';
 import { Dashboard as CSS } from '@/styles';
-import SystemLabel from '../ui/SystemLabel';
 import dayjs from 'dayjs';
-import useCountUp from '@/hooks/useCountUp';
+import { RANKING_CRITERIA } from '@/feature/trend/jobs/keyword-ranking';
 import { DashboardContext } from '../../../../context/DashboardContext';
 
 const DashboardHeader = () => {
   const newDate = dayjs().locale('ko').toDate();
   // 2026.11.01 브라우저 Firestore 직접 조회 > 서버(ISR) 집계 헤더 통계 컨텍스트로 변경
   const {
+    cover,
+    graphTiers,
     headerStats: { keywordCount, itemCount, latestUpdatedAt },
   } = useContext(DashboardContext);
   // ISR 재생성 서버(UTC)와 브라우저 시간대가 달라 하이드레이션 불일치가 나지 않도록 KST 고정 포맷
@@ -32,8 +34,7 @@ const DashboardHeader = () => {
 
     return `${parts.month}월 ${parts.day}일 ${parts.hour}:${parts.minute}`;
   }, [latestUpdatedAt]);
-  const displayItemCount = useCountUp(itemCount);
-  const displayKeywordCount = useCountUp(keywordCount);
+  const [topKeyword, ...restKeywords] = graphTiers['top1-10']?.nodes ?? [];
 
   const currentDate = useMemo(() => {
     return dayjs(newDate).format('YYYY년 MM월');
@@ -67,42 +68,77 @@ const DashboardHeader = () => {
   }, [newDate]);
 
   return (
-    <CSS.PageHeader>
-      <div className="index">
-        <SystemLabel
-          type={'eyebrow'}
-          labelTxt={currentDate}
-          subTxt_B={'트렌드 스타일 대시보드'}
-        />
-        <h1
-          className="index__title"
-          dangerouslySetInnerHTML={dashboardTitle}
-        ></h1>
+    <CSS.Cover>
+      <div className="cover__masthead">
+        <span className="cover__issue">{currentDate}호</span>
+        <span className="cover__source">
+          최근 갱신 {lastUpdatedLabel}, 의류{' '}
+          {itemCount.toLocaleString('ko-KR')}개, 키워드{' '}
+          {keywordCount.toLocaleString('ko-KR')}개 집계
+        </span>
       </div>
 
-      <div className="page-sub">
-        <SystemLabel
-          type="dot"
-          labelTxt="실시간 업데이트"
-          subTxt_B={lastUpdatedLabel}
-        />
-        <div className="count">
-          <div className="count-item">
-            <div className="count-item__label">아이템</div>
-            <div className="count-item__value">
-              {displayItemCount.toLocaleString('ko-KR')}
-            </div>
-          </div>
+      <div className="cover__body">
+        <div>
+          {topKeyword && (
+            <>
+              <p className="cover__kicker">이달의 1위</p>
+              <p className="cover__keyword">{topKeyword.name}</p>
+            </>
+          )}
+          <h1
+            className="cover__title"
+            dangerouslySetInnerHTML={dashboardTitle}
+          ></h1>
 
-          <div className="count-item">
-            <div className="count-item__label">분석된 키워드</div>
-            <div className="count-item__value">
-              {displayKeywordCount.toLocaleString('ko-KR')}
-            </div>
-          </div>
+          {restKeywords.length > 0 && (
+            <>
+              <ol className="cover__ranking" start={2}>
+                {restKeywords.slice(0, 4).map(keyword => (
+                  <li key={keyword.id}>
+                    <span className="cover__rank">{keyword.rank}</span>
+                    <span>{keyword.name}</span>
+                    <span
+                      className="cover__bar"
+                      aria-hidden
+                      style={{
+                        width: `${(keyword.totalReviews / (topKeyword.totalReviews || 1)) * 100}%`,
+                      }}
+                    />
+                    <span className="cover__reviews">
+                      리뷰 {keyword.totalReviews.toLocaleString('ko-KR')}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="cover__criteria">
+                {RANKING_CRITERIA[0]} 막대 길이는 1위 대비 비율입니다.
+              </p>
+            </>
+          )}
         </div>
+
+        {cover && (
+          <figure>
+            <div className="cover__photo">
+              <Image
+                src={cover.thumbnail}
+                alt={cover.title}
+                fill
+                priority
+                sizes="(max-width: 1040px) 100vw, 380px"
+              />
+            </div>
+            <figcaption className="cover__caption">
+              {topKeyword.name}에서 리뷰가 가장 많은 상품.{' '}
+              <a href={cover.link} target="_blank" rel="noopener noreferrer">
+                {cover.brand}, {cover.title}
+              </a>
+            </figcaption>
+          </figure>
+        )}
       </div>
-    </CSS.PageHeader>
+    </CSS.Cover>
   );
 };
 

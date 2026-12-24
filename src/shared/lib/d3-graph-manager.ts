@@ -129,7 +129,7 @@ export class D3TrendGraphManager {
       .data(links)
       .enter()
       .append('line')
-      .attr('stroke', '#5a6ba8')
+      .attr('stroke', '#8a8f9f')
       .attr('stroke-opacity', 0.35)
       .attr('stroke-width', d => Math.sqrt(d.value));
 
@@ -215,7 +215,7 @@ export class D3TrendGraphManager {
       .attr('x', 0)
       .attr('y', d => d.val + 14)
       .attr('text-anchor', 'middle')
-      .attr('fill', '#E2E8F0')
+      .attr('fill', '#0a1440')
       .attr('font-size', d => (d.type === 'keyword' ? '14px' : '11px'))
       .attr('font-weight', d => (d.type === 'keyword' ? 'bold' : 'normal'))
       .style('pointer-events', 'none');
@@ -283,7 +283,7 @@ export class D3TrendGraphManager {
       node.style('opacity', d => (!related || related.has(d.id) ? 1 : 0.18));
       circle.attr('stroke-width', d => (d.id === id ? 3 : 1.5));
       link
-        .attr('stroke', l => (id && isLinked(l, id) ? '#4dd4ff' : '#5a6ba8'))
+        .attr('stroke', l => (id && isLinked(l, id) ? '#2f4be0' : '#8a8f9f'))
         .attr('stroke-opacity', l =>
           !id ? 0.35 : isLinked(l, id) ? 0.9 : 0.06
         );
@@ -374,13 +374,12 @@ export class D3TrendGraphManager {
   }
 
   /**
-   * 순위 기반 노드 색상 - 전역 테마 토큰(warm / accent-hover / cool)에서 파생
-   * 구간 내 1위는 warm, 이후 순위는 accent → cool 순으로 점진 변화
+   * 순위 기반 노드 색상 - 매거진 테마 토큰(red / cobalt / ink)에서 파생
+   * 전체 1위만 red, 나머지는 구간 안에서 cobalt → ink 순으로 점진 변화
    */
   public getRankColor(rank = 1) {
-    const position = (rank - 1) % 10;
-    if (position === 0) return '#ffb84d';
-    return d3.interpolateRgb('#5a76ff', '#4dd4ff')((position - 1) / 8);
+    if (rank === 1) return '#c4203f';
+    return d3.interpolateRgb('#2f4be0', '#0a1440')(((rank - 1) % 10) / 9);
   }
 
   /**

@@ -2,116 +2,147 @@ import { StyledInstance, StyledObject, styled } from 'styled-components';
 
 const Dashboard: any = {};
 
-Dashboard.PageHeader = styled.section`
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: 32px;
+Dashboard.Cover = styled.section`
+  margin-bottom: 48px;
+  color: var(--text);
+  word-break: keep-all;
 
-  .index {
-    &__title {
-      max-width: 420px;
-      word-break: keep-all;
-      font-size: 56px;
+  .cover__masthead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--text);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cover__issue {
+    font-weight: 700;
+  }
+
+  .cover__source {
+    color: var(--text-muted);
+  }
+
+  .cover__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 64px;
+    align-items: start;
+    padding-top: 40px;
+  }
+
+  .cover__kicker {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--hot);
+  }
+
+  .cover__keyword {
+    margin: 4px 0 16px -0.04em;
+    font-family: var(--font-serif);
+    font-size: clamp(56px, 11vw, 152px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.06em;
+  }
+
+  .cover__title {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    strong {
       font-weight: 700;
-      color: #fff;
-      margin-top: 24px;
-
-      strong {
-        color: var(--accent);
-      }
-
-      &:hover {
-        strong {
-          color: var(--accent-hover);
-        }
-      }
     }
   }
 
-  .page-sub {
-    .count {
-      display: flex;
+  .cover__ranking {
+    margin-top: 40px;
+    border-top: 1px solid var(--text);
+
+    li {
+      display: grid;
+      grid-template-columns: 40px minmax(96px, 160px) minmax(0, 1fr) 96px;
+      gap: 16px;
       align-items: center;
-      margin-top: 16px;
-      gap: 8px;
-
-      .count-item {
-        font-size: 16px;
-        color: var(--text-muted);
-
-        &__label {
-          display: inline-block;
-          vertical-align: middle;
-          font-weight: 500;
-          margin-right: 5px;
-        }
-
-        &__value {
-          display: inline-block;
-          vertical-align: middle;
-          font-weight: 700;
-          color: #fff;
-        }
-      }
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
     }
   }
 
-  @media screen and (max-width: 1250px) {
-    .index {
-      &__title {
-        font-size: 3rem;
-      }
+  .cover__rank {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .cover__bar {
+    height: 6px;
+    background: var(--accent);
+  }
+
+  .cover__reviews {
+    font-size: 14px;
+    text-align: right;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cover__criteria {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .cover__photo {
+    position: relative;
+    aspect-ratio: 1;
+    background: #fff;
+
+    img {
+      object-fit: contain;
+    }
+  }
+
+  .cover__caption {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+
+    a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  @media screen and (max-width: 1040px) {
+    .cover__body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      padding-top: 24px;
     }
   }
 
   @media screen and (max-width: 768px) {
-    .index {
-      &__title {
-        max-width: 320px;
-        word-break: keep-all;
-        font-size: 2rem;
-        font-weight: 700;
-        color: #fff;
-
-        strong {
-          color: var(--accent);
-        }
-
-        &:hover {
-          strong {
-            color: var(--accent-hover);
-          }
-        }
-      }
+    .cover__title {
+      font-size: 18px;
     }
 
-    .page-sub {
-      .count {
-        display: flex;
-        align-items: center;
-        margin-top: 16px;
-        gap: 8px;
+    .cover__ranking li {
+      grid-template-columns: 28px minmax(0, 1fr) 72px;
+      gap: 8px 12px;
+    }
 
-        .count-item {
-          font-size: 12px;
-          color: var(--text-muted);
-
-          &__label {
-            display: inline-block;
-            vertical-align: middle;
-            font-weight: 500;
-            margin-right: 5px;
-          }
-
-          &__value {
-            display: inline-block;
-            vertical-align: middle;
-            font-weight: 700;
-            color: #fff;
-          }
-        }
-      }
+    .cover__bar {
+      grid-column: 2 / -1;
+      grid-row: 2;
     }
   }
 `;
@@ -121,10 +152,9 @@ Dashboard.KPIGraph = styled.div`
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  margin-bottom: 24px;
+  border: solid var(--text);
+  border-width: 1px 0;
+  margin-bottom: 48px;
   min-height: 120px;
 `;
 
@@ -143,19 +173,18 @@ Dashboard.KPIGraphItem = styled.div`
 
   .kpi {
     &__label {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
+      font-size: 13px;
+      color: var(--text-muted);
       font-weight: 600;
     }
 
     &__value {
+      font-family: var(--font-serif);
       font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
-      color: #fff;
+      color: var(--text);
 
       &.is-loaded {
         animation: kpi-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -167,11 +196,11 @@ Dashboard.KPIGraphItem = styled.div`
       color: var(--text-muted);
 
       &.up {
-        color: #4de8a2;
+        color: var(--accent);
       }
 
       &.down {
-        color: #ff6b6b;
+        color: var(--hot);
       }
     }
   }
@@ -208,10 +237,8 @@ Dashboard.KPIGraphItem = styled.div`
 
 Dashboard.Hero = styled.section`
   position: relative;
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  overflow: hidden;
+  border: solid var(--text);
+  border-width: 1px 0;
   margin-bottom: 32px;
 
   .hero-inner {
@@ -229,15 +256,16 @@ Dashboard.Hero = styled.section`
     .hero-left {
       grid-column: 1;
       grid-row: 1;
-      padding: 32px;
+      padding: 32px 32px 32px 0;
       display: flex;
       flex-direction: column;
       gap: 24px;
 
       .hero-title {
-        color: #fff;
+        color: var(--text);
         max-width: 80%;
         word-break: keep-all;
+        font-family: var(--font-serif);
         font-weight: 700;
         letter-spacing: -0.03em;
         font-size: 36px;
@@ -282,11 +310,9 @@ Dashboard.Hero = styled.section`
          노드가 움직이며 enter/leave가 반복되던 문제 방지 (실측 최대 469px) */
       height: 480px;
       overflow: hidden;
-      margin: 0 32px 32px;
-      padding: 24px;
-      border-radius: var(--r-md);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      margin: 0 32px 32px 0;
+      padding: 24px 0 0;
+      border-top: 1px solid var(--border);
       word-break: keep-all;
 
       &__head {
@@ -296,8 +322,9 @@ Dashboard.Hero = styled.section`
       }
 
       &__rank {
+        font-family: var(--font-serif);
         font-size: 64px;
-        font-weight: 800;
+        font-weight: 700;
         line-height: 1;
         letter-spacing: -0.04em;
         font-variant-numeric: tabular-nums;
@@ -323,12 +350,10 @@ Dashboard.Hero = styled.section`
         gap: 1px;
         margin: 0;
         background: var(--border);
-        border-radius: 12px;
-        overflow: hidden;
 
         & > div {
           padding: 12px 16px;
-          background: var(--bg-elev);
+          background: var(--bg-card);
         }
 
         dt {
@@ -380,7 +405,6 @@ Dashboard.Hero = styled.section`
 
         & > li {
           padding: 6px 12px;
-          border-radius: 999px;
           font-size: 13px;
           color: var(--text);
           background: var(--accent-soft);
@@ -393,7 +417,6 @@ Dashboard.Hero = styled.section`
 
         button {
           padding: 6px 12px;
-          border-radius: 999px;
           border: 1px solid var(--border);
           background: transparent;
           color: var(--text);
@@ -406,7 +429,7 @@ Dashboard.Hero = styled.section`
           &:hover,
           &:focus-visible {
             border-color: var(--cool);
-            background: rgba(77, 212, 255, 0.12);
+            background: var(--accent-soft);
           }
 
           &:focus-visible {
@@ -421,8 +444,7 @@ Dashboard.Hero = styled.section`
         /* 세로 배치에서는 그래프 아래에 위치해 그래프 크기에 영향이 없으므로 자동 높이 */
         height: auto;
         margin: 0;
-        border-radius: 0;
-        border-width: 1px 0 0;
+        padding-bottom: 32px;
       }
     }
 
@@ -439,7 +461,7 @@ Dashboard.Hero = styled.section`
       flex-direction: column;
       align-items: stretch;
       justify-content: center;
-      background: #111318;
+      border-left: 1px solid var(--border);
 
       &__toolbar {
         position: absolute;
@@ -449,11 +471,16 @@ Dashboard.Hero = styled.section`
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex-wrap: wrap;
         gap: 12px;
         padding: 12px 16px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        background: rgba(17, 19, 24, 0.72);
-        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--border);
+        background: var(--bg-elev);
+
+        /* 좁은 화면에서는 줄바꿈으로 높아져 노드를 가리므로 그래프 위로 분리 */
+        @media screen and (max-width: 1040px) {
+          position: static;
+        }
       }
 
       &__toolbar-title {
@@ -462,7 +489,7 @@ Dashboard.Hero = styled.section`
         gap: 8px;
         font-size: 13px;
         font-weight: 700;
-        color: #fff;
+        color: var(--text);
       }
 
       &__toolbar-meta {
@@ -485,10 +512,9 @@ Dashboard.Hero = styled.section`
       &__filter-select {
         min-width: 132px;
         padding: 8px 12px;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: var(--bg-elev);
-        color: #fff;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        color: var(--text);
         font-size: 13px;
         cursor: pointer;
 
@@ -517,7 +543,8 @@ Dashboard.Hero = styled.section`
         height: 100%;
 
         @media screen and (max-width: 1040px) {
-          min-height: 680px;
+          /* min-height로는 svg의 height 100%가 계산되지 않아 그래프가 150px로 눌림 */
+          height: 560px;
         }
       }
 

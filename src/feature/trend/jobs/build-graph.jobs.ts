@@ -11,8 +11,10 @@ export interface KeywordNode {
   type: 'keyword';
   val: number;
   rank: number;
+  totalReviews: number;
   clothesCount: number;
   topBrands: string[];
+  brandTotalCount: number;
 }
 
 // d3 Force Directed 런타임 데이터 > 링크 배열 데이터
@@ -121,6 +123,7 @@ export class BuildGraphJob {
       type: 'keyword' as const,
       rank: rankLookup.get(item.keyword) ?? item.rank,
       val: Math.max(30, 25 + Math.log10(item.totalReviews + 1) * 8),
+      totalReviews: item.totalReviews,
       clothesCount: item.count,
       topBrands: Array.from(item.brands).slice(0, 5),
       brandTotalCount: item.brands.size,

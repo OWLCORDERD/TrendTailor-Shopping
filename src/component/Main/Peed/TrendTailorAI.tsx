@@ -1,149 +1,149 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { TrendTailorAI as CSS } from '@/styles/Peed/TrendTailorAI';
-import { FaUser } from 'react-icons/fa';
-import NextImage from '@/component/common/NextImage';
-import { keywordSearch } from '@/component/svgData';
+import Image from 'next/image';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import chatbotImg from '@/assets/images/chatbot-2.png';
-// import sampleResultList from '@/assets/images/consultant/clothes-list.png';
-// import sampleResultNav from '@/assets/images/consultant/navigator.png';
-import sampleResult from '@/assets/images/consultant/consultant-renewal.png';
-import SystemLabel from '@/component/Dashboard/ui/SystemLabel';
+import { chatOpen } from '@/feature/store/chatBubbleSlice';
+import { useAppDispatch } from '@/feature/store/hooks';
+import { TrendTailorAI as CSS } from '@/styles/Peed/TrendTailorAI';
+import { DashboardContext } from '../../../../context/DashboardContext';
 
+const TITLE = 'Trendly에게 물어보세요';
+const QUESTION = '미니멀한 스타일의 바지 추천 좀 해줘';
+
+// 한 글자씩 써지는 문장. 단어 중간에서 줄이 바뀌지 않게 단어 단위로 묶는다
+const Typed = ({ text }: { text: string }) => {
+  const words = text.split(' ');
+  return words.map((word, wordIndex) => {
+    const offset = words.slice(0, wordIndex).join(' ').length;
+    return (
+      <React.Fragment key={wordIndex}>
+        <span className="word">
+          {[...word].map((char, charIndex) => (
+            <span
+              key={charIndex}
+              className="char"
+              style={{ '--i': offset + charIndex } as React.CSSProperties}
+            >
+              {char}
+            </span>
+          ))}
+        </span>{' '}
+      </React.Fragment>
+    );
+  });
+};
+
+/**
+ * 2026.12.24 AI 컨설팅 소개 (상담 대화 + 화보)
+ * - 화면에 들어오면 제목·질문 입력 → 답변 작성 중 → 화보 순서로 한 번만 재생 (순서·시간은 CSS animation-delay)
+ */
 const TrendTailorAI = () => {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [hasPlayed, setHasPlayed] = useState(false);
+  const { consulting } = useContext(DashboardContext);
+  const dispatch = useAppDispatch();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [played, setPlayed] = useState(false);
 
-  // 2026.08.23. 사용자 뷰포트 > 컴포넌트 노출 시점 애니메이션 실행 처리
   useEffect(() => {
-    const sectionEl = sectionRef.current;
-    if (!sectionEl || hasPlayed) return;
+    const section = sectionRef.current;
+    if (!section) return;
 
-    // 화면 노출 시점 intersectionObserver 생성
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-
-        // 애니메이션 실행 여부 업데이트
-        setHasPlayed(true);
-        // intersectionObserver 트리거 해제
-        observer.unobserve(sectionEl);
+        setPlayed(true);
+        observer.disconnect();
       },
-      {
-        threshold: 0.25,
-        rootMargin: '0px 0px -12% 0px',
-      }
+      { rootMargin: '0px 0px -30% 0px' }
     );
-
-    // 최초 마운트 시점 애니메이션 실행 트리거 등록
-    observer.observe(sectionEl);
+    observer.observe(section);
 
     return () => observer.disconnect();
-  }, [hasPlayed]);
+  }, []);
 
-  // 채팅 말풍선 및 컨설팅 결과 이미지 애니메이션
-  const elementByMotion = {
-    // 채팅 말풍선 및 컨설팅 결과 이미지 컨테이너
-    container: {
-      hidden: {},
-      show: {
-        transition: {
-          // 두 요소 간의 애니메이션 지연 시간 설정
-          staggerChildren: 1.2,
-        },
-      },
-    },
+  if (!consulting) return null;
 
-    // 채팅 말풍선 애니메이션
-    chatSample: {
-      hidden: {
-        opacity: 0,
-      },
-      show: {
-        opacity: 1,
-        y: 0,
-        transition: {
-          staggerChildren: 0.3,
-          delayChildren: 0,
-        },
-      },
-    },
-
-    // 채팅 말풍선 내부 요소 애니메이션
-    chatBubble: {
-      hidden: {
-        opacity: 0,
-        y: 20,
-      },
-      show: {
-        opacity: 1,
-        y: 0,
-      },
-    },
-
-    // 컨설팅 결과 이미지 애니메이션
-    sampleResult: {
-      hidden: {
-        opacity: 0,
-        y: 20,
-      },
-      show: {
-        opacity: 1,
-        y: 0,
-      },
-    },
-  };
   return (
     <CSS.Container
       ref={sectionRef}
-      variants={elementByMotion.container}
-      initial="hidden"
-      animate={hasPlayed ? 'show' : 'hidden'}
+      data-played={played}
+      aria-labelledby="ai-consulting-title"
     >
-      <SystemLabel type="eyebrow" labelTxt="TREND CONSULTING AI" />
-      <CSS.Intro>
-        <h2 className="title">TrendTailor AI</h2>
-        <p className="description">
-          Trendly AI는 고객님의 설문조사 및 소통을 통해 원하는 스타일의 트렌드를
-          컨설팅해드립니다.
-        </p>
-      </CSS.Intro>
+      <div className="question">
+        <h2 id="ai-consulting-title" aria-label={TITLE}>
+          <span aria-hidden>
+            <Typed text={TITLE} />
+          </span>
+        </h2>
+        <div className="ask">
+          <span className="sr-only">질문 예시: {QUESTION}</span>
+          <p aria-hidden>
+            <Typed text={QUESTION} />
+            <span className="caret" />
+          </p>
+          <dl>
+            <div>
+              <dt>스타일</dt>
+              <dd>미니멀</dd>
+            </div>
+            <div>
+              <dt>종류</dt>
+              <dd>바지</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
 
-      <CSS.Contents>
-        <CSS.SampleChat variants={elementByMotion.chatSample}>
-          <CSS.UserBubble variants={elementByMotion.chatBubble}>
-            <div className="profile">
-              <FaUser size={24} color="#333" />
-            </div>
-            <div className="bubble">
-              <span>미니멀한 스타일의 바지 추천 좀 해줘</span>
-            </div>
-          </CSS.UserBubble>
+      <div className="answer">
+        <div className="avatar">
+          <Image src={chatbotImg} width={44} alt="" />
+        </div>
+        <div className="bubble">
+          <div className="typing" aria-hidden>
+            <i />
+            <i />
+            <i />
+          </div>
+          <p className="message">
+            {consulting.keyword
+              ? `'${consulting.keyword}' 키워드로 수집한 바지에서 세 벌을 골랐어요.`
+              : '수집한 바지 중에서 세 벌을 골랐어요.'}{' '}
+            평소 즐겨 신는 신발을 알려 주시면 더 좁혀 드릴게요.
+          </p>
+          <ul>
+            {consulting.items.map(item => (
+              <li key={item.productId}>
+                <a href={item.link} target="_blank" rel="noopener noreferrer">
+                  <span className="photo">
+                    <Image
+                      src={item.thumbnail}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 70vw, 380px"
+                    />
+                  </span>
+                  <strong>{item.title}</strong>
+                  <span className="meta">
+                    {item.price.toLocaleString('ko-KR')}원
+                    {item.reviews > 0 &&
+                      `, 리뷰 ${item.reviews.toLocaleString('ko-KR')}개`}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="note">실제 수집한 상품으로 만든 상담 예시입니다.</p>
+        </div>
+      </div>
 
-          <CSS.GenerateBubble variants={elementByMotion.chatBubble}>
-            {keywordSearch.icon()}
-            <span>사용자 설문 선택 내용 분석 중...</span>
-          </CSS.GenerateBubble>
-
-          <CSS.AgentBubble variants={elementByMotion.chatBubble}>
-            <div className="profile">
-              <NextImage
-                src={chatbotImg}
-                width={50}
-                height={40}
-                alt="챗봇 이미지"
-              />
-            </div>
-            <div className="bubble">
-              <span>
-                회원님의 선택 사항을 기반으로 10건의 트렌드 의류를 발견했어요.
-                각 상품마다 추천한 이유와 꿀팁 및 키포인트를 설명해드릴게요.
-              </span>
-            </div>
-          </CSS.AgentBubble>
-        </CSS.SampleChat>
-      </CSS.Contents>
+      <button
+        type="button"
+        className="composer"
+        onClick={() => dispatch(chatOpen())}
+      >
+        <span>어떤 옷을 찾고 있나요?</span>
+        <b>상담 시작하기</b>
+      </button>
     </CSS.Container>
   );
 };
